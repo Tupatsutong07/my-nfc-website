@@ -8,47 +8,43 @@
 <title>3DSH09 nonchalant ♡</title>
 
 <style>
-  /* NEW 3DSH09 CLASS THEME */
-
-body {
-  background: #e9dfcc;
-  color: #343044;
-}
-
-.hero {
-  background:
-    linear-gradient(rgba(30, 25, 35, 0.35),
-                    rgba(30, 25, 35, 0.35)),
-    url('class-board.jpg') center/cover no-repeat;
-  color: #fffaf0;
-  border: 2px solid #b9a58a;
-}
-
-.card, section {
-  background: #f8f1e5;
-  color: #343044;
-  border: 1px solid #c9b99f;
-}
-
-nav {
-  background: #343044;
-  color: #f8f1e5;
-}
-
-h1, h2, h3 {
-  color: #65516b;
-}
 * {
   box-sizing: border-box;
   scroll-behavior: smooth;
 }
 
+:root {
+  --navy: #30354b;
+  --cream: #f5eddf;
+  --beige: #e5d6bf;
+  --brown: #9c8065;
+  --text: #383647;
+}
+
+/* MAIN WEBSITE */
 body {
   margin: 0;
   padding: 18px;
-  background: #100e18;
-  color: #f5efff;
+  background: #292b3c;
+  color: var(--cream);
   font-family: Arial, sans-serif;
+  position: relative;
+  isolation: isolate;
+}
+
+/* BLURRED CLASS PHOTO BACKGROUND */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -15px;
+  z-index: -1;
+  background-image: url("class-board.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: blur(10px);
+  opacity: 0.42;
+  pointer-events: none;
 }
 
 .container {
@@ -63,63 +59,84 @@ nav {
   flex-wrap: wrap;
   gap: 18px;
   padding: 15px 5px 25px;
+  background: rgba(48,53,75,0.88);
+  border-radius: 18px;
+  margin-bottom: 20px;
 }
 
 nav a {
-  color: #cbb5e9;
+  color: #f5eddf;
   text-decoration: none;
   font-size: 13px;
+  letter-spacing: 1px;
 }
 
-/* HERO */
+nav a:hover {
+  color: #d9bfa0;
+}
+
+/* HERO / 3DSH09 BOX */
 header {
   text-align: center;
   padding: 65px 18px;
-  background: linear-gradient(145deg, #38264f, #191322);
-  border: 1px solid #665080;
+  background:
+    linear-gradient(
+      rgba(30,35,52,0.30),
+      rgba(30,35,52,0.42)
+    ),
+    url("class-board.jpg") center center / cover no-repeat;
+
+  border: 2px solid rgba(255,255,255,0.55);
   border-radius: 25px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
 }
 
 header .small {
-  color: #d9c3f5;
+  color: #fff4e4;
   letter-spacing: 3px;
   font-size: 11px;
+  text-shadow: 1px 2px 5px #222;
 }
 
 h1 {
+  color: #fffaf0;
   font-size: 52px;
   margin: 18px 0 5px;
+  text-shadow: 2px 3px 8px #222;
 }
 
 header h2 {
-  color: #d0adff;
+  color: #f0d6b8;
   font-weight: normal;
   font-style: italic;
+  text-shadow: 1px 2px 5px #222;
 }
 
 header .intro {
-  color: #e0d4ec;
+  color: #fffaf0;
   line-height: 1.8;
   font-size: 14px;
+  text-shadow: 1px 2px 5px #222;
 }
 
 /* SECTIONS */
 section {
   margin-top: 25px;
   padding: 23px;
-  background: #1d1928;
-  border: 1px solid #3b2e4b;
+  background: rgba(247,240,228,0.95);
+  border: 1px solid #d2bea1;
   border-radius: 20px;
+  box-shadow: 0 7px 22px rgba(0,0,0,0.15);
 }
 
 h3 {
-  color: #d8bcff;
+  color: #65566a;
   margin-top: 0;
   font-size: 21px;
 }
 
 p {
-  color: #c9bfd5;
+  color: #4a4550;
   line-height: 1.8;
   font-size: 14px;
 }
@@ -141,8 +158,9 @@ iframe {
 
 .gallery-item {
   overflow: hidden;
-  background: #30253d;
+  background: #e6d8c6;
   border-radius: 14px;
+  border: 1px solid #cbb79c;
 }
 
 .gallery-item img {
@@ -162,14 +180,14 @@ iframe {
   padding: 0 10px;
   text-align: center;
   font-size: 12px;
-  color: #dfcdf5;
+  color: #65566a;
 }
 
 /* BUTTONS */
 .button {
   display: inline-block;
-  background: #c4a0ed;
-  color: #21152d;
+  background: #41475e;
+  color: #fff5e8;
   padding: 13px 20px;
   border-radius: 25px;
   text-decoration: none;
@@ -178,14 +196,19 @@ iframe {
   margin-top: 10px;
 }
 
+.button:hover {
+  background: #706078;
+}
+
 /* MESSAGE */
 .quote {
-  background: #30253d;
+  background: #e8dccb;
   padding: 18px;
   border-radius: 14px;
-  color: #e4d4f5;
+  color: #65566a;
   font-style: italic;
   text-align: center;
+  border-left: 4px solid #a58c72;
 }
 
 /* IMAGE VIEWER */
@@ -218,9 +241,10 @@ iframe {
 footer {
   text-align: center;
   padding: 35px 10px;
-  color: #ad99c4;
+  color: #f0e3d2;
   font-size: 12px;
   line-height: 2;
+  text-shadow: 1px 2px 5px #222;
 }
 
 @media(max-width: 380px) {
