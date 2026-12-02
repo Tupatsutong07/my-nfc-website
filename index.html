@@ -1,1 +1,108 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My NFC World</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 25px 18px;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#fce4ec,#e8eaf6);
+  color: #44334f;
+  text-align: center;
+}
+.container {
+  max-width: 430px;
+  margin: auto;
+}
+header {
+  padding: 35px 15px;
+  background: white;
+  border-radius: 25px;
+}
+h1 { font-size: 30px; }
+p { line-height: 1.6; }
+h2 { margin-top: 30px; }
+a, button {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px;
+  margin: 12px 0;
+  border: 0;
+  border-radius: 15px;
+  background: white;
+  color: #654b78;
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+button {
+  background: #a88ac5;
+  color: white;
+}
+#surprise {
+  margin-top: 15px;
+  font-weight: bold;
+}
+footer {
+  margin-top: 35px;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div style="font-size:60px">🌷</div>
+  <h1>Welcome to My World!</h1>
+  <p>One little tap, endless things to explore ♡</p>
+</header>
+
+<h2>🎬 My Videos</h2>
+<a href="https://www.youtube.com/">▶ Watch Videos</a>
+
+<h2>🎵 My Music</h2>
+<a href="https://open.spotify.com/">🎧 My Playlist</a>
+
+<h2>🌐 Find Me</h2>
+<a href="https://www.instagram.com/">📸 Instagram</a>
+<a href="https://www.tiktok.com/">🎀 TikTok</a>
+
+<h2>💌 A Little Surprise</h2>
+<button onclick="surprise()">Open Surprise ✨</button>
+<p id="surprise"></p>
+
+<footer>
+  Made with love ♡
+  <p>Thank you for visiting!</p>
+</footer>
+
+</div>
+
+<script>
+function surprise() {
+  const messages = [
+    "Have a beautiful day! 🌷",
+    "You are amazing! 💗",
+    "Keep shining! ✨",
+    "Sending you good vibes! 🦋"
+  ];
+
+  const random = Math.floor(Math.random() * messages.length);
+
+  document.getElementById("surprise").textContent =
+    messages[random];
+}
+</script>
+
+</body>
+</html>
+
