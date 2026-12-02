@@ -4,146 +4,261 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>3DSH09 nonchalant</title>
+
+<title>3DSH09 nonchalant ♡</title>
 
 <style>
 * {
   box-sizing: border-box;
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  padding: 20px;
+  padding: 18px;
   background: #100e18;
   color: #f5efff;
   font-family: Arial, sans-serif;
 }
 
 .container {
-  max-width: 650px;
+  max-width: 680px;
   margin: auto;
 }
 
+/* NAVIGATION */
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 15px 5px 25px;
+}
+
+nav a {
+  color: #cbb5e9;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+/* HERO */
 header {
   text-align: center;
-  padding: 65px 15px 45px;
-  background: linear-gradient(145deg, #302344, #171321);
-  border: 1px solid #57436d;
+  padding: 65px 18px;
+  background: linear-gradient(145deg, #38264f, #191322);
+  border: 1px solid #665080;
   border-radius: 25px;
 }
 
-header p {
-  color: #cbb5e9;
+header .small {
+  color: #d9c3f5;
   letter-spacing: 3px;
   font-size: 11px;
 }
 
 h1 {
-  font-size: 48px;
-  margin: 15px 0 5px;
+  font-size: 52px;
+  margin: 18px 0 5px;
 }
 
 header h2 {
-  color: #c8a6f5;
-  font-size: 19px;
+  color: #d0adff;
   font-weight: normal;
+  font-style: italic;
 }
 
 header .intro {
-  color: #d9cce8;
-  letter-spacing: 0;
+  color: #e0d4ec;
+  line-height: 1.8;
   font-size: 14px;
-  line-height: 1.7;
 }
 
+/* SECTIONS */
 section {
-  margin-top: 28px;
-  padding: 22px;
+  margin-top: 25px;
+  padding: 23px;
   background: #1d1928;
-  border: 1px solid #382b49;
+  border: 1px solid #3b2e4b;
   border-radius: 20px;
 }
 
 h3 {
-  color: #d6bafa;
+  color: #d8bcff;
   margin-top: 0;
+  font-size: 21px;
 }
 
 p {
-  line-height: 1.7;
-  color: #c8bfd4;
+  color: #c9bfd5;
+  line-height: 1.8;
+  font-size: 14px;
 }
 
+/* SPOTIFY */
 iframe {
-  border: 0;
+  display: block;
   width: 100%;
+  border: none;
   border-radius: 12px;
 }
 
+/* GALLERY */
 .gallery {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
 
-.photo {
-  min-height: 125px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 15px;
-  border-radius: 15px;
-  background: linear-gradient(145deg, #49365e, #282033);
-  color: #e8d9fa;
-  font-size: 14px;
+.gallery-item {
+  overflow: hidden;
+  background: #30253d;
+  border-radius: 14px;
 }
 
-button {
-  background: #a985d1;
-  color: #160f20;
-  border: none;
-  border-radius: 20px;
-  padding: 12px 20px;
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: 165px;
+  object-fit: cover;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.gallery-item img:hover {
+  transform: scale(1.04);
+}
+
+.gallery-item p {
+  padding: 0 10px;
+  text-align: center;
+  font-size: 12px;
+  color: #dfcdf5;
+}
+
+/* BUTTONS */
+.button {
+  display: inline-block;
+  background: #c4a0ed;
+  color: #21152d;
+  padding: 13px 20px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-size: 13px;
   font-weight: bold;
+  margin-top: 10px;
+}
+
+/* MESSAGE */
+.quote {
+  background: #30253d;
+  padding: 18px;
+  border-radius: 14px;
+  color: #e4d4f5;
+  font-style: italic;
+  text-align: center;
+}
+
+/* IMAGE VIEWER */
+#viewer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(0,0,0,0.93);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+#viewer img {
+  max-width: 100%;
+  max-height: 85vh;
+  border-radius: 12px;
+}
+
+#viewer span {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  font-size: 35px;
+  color: white;
   cursor: pointer;
 }
 
 footer {
   text-align: center;
   padding: 35px 10px;
-  color: #a995bd;
+  color: #ad99c4;
   font-size: 12px;
+  line-height: 2;
+}
+
+@media(max-width: 380px) {
+  h1 {
+    font-size: 42px;
+  }
+
+  .gallery-item img {
+    height: 125px;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
-<header>
-  <p>WELCOME TO OUR LITTLE WORLD</p>
+<nav>
+  <a href="#home">HOME</a>
+  <a href="#music">MUSIC</a>
+  <a href="#gallery">GALLERY</a>
+  <a href="#memories">MEMORIES</a>
+</nav>
+
+<!-- HOME -->
+<header id="home">
+  <p class="small">WELCOME TO OUR LITTLE WORLD</p>
+
   <h1>3DSH09</h1>
+
   <h2>nonchalant.</h2>
+
   <p class="intro">
-    Different personalities, different stories,
-    but one unforgettable journey. ♡
+    Different personalities.<br>
+    Different stories.<br>
+    One unforgettable journey. ♡
   </p>
 </header>
 
+<!-- INTRODUCTION -->
 <section>
   <h3>♡ A little reminder</h3>
+
   <p>
-    We came as classmates, but along the way
-    we collected moments that became memories.
-    Here's a little corner of the internet
-    that belongs to all of us.
+    We came here as classmates, not knowing
+    how many memories we would make together.
+
+    From random conversations to unexpected
+    laughter, every little moment became
+    part of our story.
+  </p>
+
+  <p>
+    This little website belongs to all of us.
+    A place where we can revisit the moments
+    we never want to forget.
   </p>
 </section>
 
-<section>
+<!-- SPOTIFY -->
+<section id="music">
   <h3>🎧 Our Class Playlist</h3>
-  <p>Our memories, in every song.</p>
+
+  <p>
+    Every song has a story.
+    Here's a playlist for our little universe.
+  </p>
 
   <iframe
     src="https://open.spotify.com/embed/playlist/0hd6dRKRfAvXyPWr748rSU"
@@ -151,54 +266,142 @@ footer {
     allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
     loading="lazy">
   </iframe>
-</section>
 
-<section>
-  <h3>💜 Our Favourite Songs</h3>
   <p>
-    Everyone has a song that reminds them of
-    something special. Share yours with the class!
+    Want to listen on Spotify?
   </p>
-  <p>
-    Submit your favourite Spotify song using
-    the class song submission form.
-  </p>
-  <a href="YOUR_SONG_FORM_LINK" target="_blank">
-    <button>Share your song ♡</button>
+
+  <a class="button"
+     href="https://open.spotify.com/playlist/0hd6dRKRfAvXyPWr748rSU"
+     target="_blank">
+    Open Spotify ♡
   </a>
 </section>
 
+<!-- FAVOURITE SONGS -->
 <section>
-  <h3>📸 Our Little Memories</h3>
+  <h3>🎵 Your Favourite Song</h3>
+
   <p>
-    Every picture holds a story.
-    More memories will be added here.
+    Everyone has that one song they love.
+    One day, let's fill this playlist with
+    everyone's favourite songs.
+  </p>
+
+  <p>
+    Classmates can share their song links
+    with us and we'll add them here!
+  </p>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <h3>📸 Our Little Memories</h3>
+
+  <p>
+    A collection of moments that made
+    our journey a little more special.
+    Tap any picture to view it!
   </p>
 
   <div class="gallery">
-    <div class="photo">♡ Class Moments</div>
-    <div class="photo">✦ Random Moments</div>
-    <div class="photo">☾ Our Events</div>
-    <div class="photo">♡ Throwbacks</div>
+
+    <div class="gallery-item">
+      <img src="IMG_20260922_233603_725.jpg"
+           alt="Class memory 1"
+           onclick="showImage(this.src)">
+      <p>♡ Class Moments</p>
+    </div>
+
+    <div class="gallery-item">
+      <img src="IMG_20260922_233624_086.jpg"
+           alt="Class memory 2"
+           onclick="showImage(this.src)">
+      <p>✦ Random Moments</p>
+    </div>
+
+    <div class="gallery-item">
+      <img src="IMG_20260922_233634_605.jpg"
+           alt="Class memory 3"
+           onclick="showImage(this.src)">
+      <p>☾ Little Memories</p>
+    </div>
+
+    <div class="gallery-item">
+      <img src="IMG_20260922_233730_961.jpg"
+           alt="Class memory 4"
+           onclick="showImage(this.src)">
+      <p>♡ Together</p>
+    </div>
+
+    <div class="gallery-item">
+      <img src="IMG_20260922_233917_326.jpg"
+           alt="Class memory 5"
+           onclick="showImage(this.src)">
+      <p>✧ Our Days</p>
+    </div>
+
+    <div class="gallery-item">
+      <img src="IMG_20261013_124904_925.jpg"
+           alt="Class memory 6"
+           onclick="showImage(this.src)">
+      <p>♡ Throwbacks</p>
+    </div>
+
   </div>
 </section>
 
-<section>
+<!-- FRIENDSHIP -->
+<section id="memories">
   <h3>💌 A Message for Everyone</h3>
+
+  <div class="quote">
+    "We didn't know we were making memories.
+    We were just having fun."
+  </div>
+
   <p>
-    To everyone who made this journey memorable,
-    thank you for being part of it.
-    May we always have something to laugh about
-    whenever we look back.
+    To everyone who became part of this journey,
+    thank you for the laughter, the kindness,
+    the silly moments and the memories.
+
+    Even when our paths eventually lead us
+    somewhere different, a little part of
+    this journey will always belong to us.
   </p>
 </section>
 
+<!-- FOOTER -->
 <footer>
   Made with ♡ by 3DSH09 nonchalant.
+
+  <br>
+
+  Different people, one little universe.
+
   <br><br>
-  A little corner of our memories.
+
+  © 2026 — Our Class Memories
 </footer>
 
 </div>
+
+<!-- IMAGE VIEWER -->
+<div id="viewer" onclick="closeImage()">
+  <span>&times;</span>
+  <img id="bigImage" src="" alt="Enlarged class memory">
+</div>
+
+<script>
+function showImage(src) {
+  document.getElementById("bigImage").src = src;
+  document.getElementById("viewer").style.display = "flex";
+}
+
+function closeImage() {
+  document.getElementById("viewer").style.display = "none";
+}
+</script>
+
 </body>
 </html>
