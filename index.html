@@ -313,6 +313,13 @@ h3 {
   padding: 5px;
 }
 
+.video-note {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin-top: 25px;
+}
+
 .fun-area {
   background: rgba(255,255,255,.04);
   border: 1px solid rgba(200,168,233,.25);
@@ -457,9 +464,7 @@ footer {
 <section class="hero" id="home">
   <div class="hero-content">
     <span class="tag">A LITTLE CORNER OF OUR WORLD ♡</span>
-
     <h1>3DSH09</h1>
-
     <div class="nonchalant">nonchalant.</div>
 
     <p>
@@ -537,8 +542,8 @@ footer {
       Add it to our little collection.
     </p>
 
-    <!-- Replace this link when you have your song form -->
-    <a href="#" class="main-button"
+    <a href="#"
+       class="main-button"
        onclick="alert('Song suggestion link coming soon!'); return false;">
       SUGGEST A SONG ♡
     </a>
@@ -608,6 +613,7 @@ footer {
 <!-- MADI'S CORNER -->
 <section id="madi">
   <div class="container center">
+
     <div class="small-heading">A SPECIAL LITTLE SPACE</div>
     <h2>♡ Madi's Corner</h2>
 
@@ -651,6 +657,7 @@ footer {
 
     </div>
 
+    <!-- MADI VIDEOS -->
     <div class="small-heading" style="margin-top:65px;">
       LITTLE VIDEOS, BIG MEMORIES
     </div>
@@ -658,15 +665,15 @@ footer {
     <h2>🎬 Madi's Video Collection</h2>
 
     <p class="subtitle">
-      All the videos in one place.
-      Press play and enjoy!
+      All our little memories, collected in one place.
+      Press play and enjoy! ♡
     </p>
 
     <div class="video-grid">
 
       <div class="video-card">
         <video controls playsinline preload="metadata">
-          <source src="videos/madi-edit-01.mp4" type="video/mp4">
+          <source src="./madi-edit-01.mp4" type="video/mp4">
           Your browser cannot play this video.
         </video>
         <p>♡ Madi Edit 01</p>
@@ -674,15 +681,7 @@ footer {
 
       <div class="video-card">
         <video controls playsinline preload="metadata">
-          <source src="videos/madi-edit-02.mp4" type="video/mp4">
-          Your browser cannot play this video.
-        </video>
-        <p>♡ Madi Edit 02</p>
-      </div>
-
-      <div class="video-card">
-        <video controls playsinline preload="metadata">
-          <source src="videos/madi-edit-03.mp4" type="video/mp4">
+          <source src="./madi-edit-03.mp4" type="video/mp4">
           Your browser cannot play this video.
         </video>
         <p>♡ Madi Edit 03</p>
@@ -690,7 +689,7 @@ footer {
 
       <div class="video-card">
         <video controls playsinline preload="metadata">
-          <source src="videos/madi-edit-04.mp4" type="video/mp4">
+          <source src="./madi-edit-04.mp4" type="video/mp4">
           Your browser cannot play this video.
         </video>
         <p>♡ Madi Edit 04</p>
@@ -698,37 +697,18 @@ footer {
 
       <div class="video-card">
         <video controls playsinline preload="metadata">
-          <source src="videos/madi-edit-05.mp4" type="video/mp4">
+          <source src="./VID-20251120-WA0022.mp4" type="video/mp4">
           Your browser cannot play this video.
         </video>
-        <p>♡ Madi Edit 05</p>
-      </div>
-
-      <div class="video-card">
-        <video controls playsinline preload="metadata">
-          <source src="videos/madi-edit-06.mp4" type="video/mp4">
-          Your browser cannot play this video.
-        </video>
-        <p>♡ Madi Edit 06</p>
-      </div>
-
-      <div class="video-card">
-        <video controls playsinline preload="metadata">
-          <source src="videos/madi-edit-07.mp4" type="video/mp4">
-          Your browser cannot play this video.
-        </video>
-        <p>♡ Madi Edit 07</p>
-      </div>
-
-      <div class="video-card">
-        <video controls playsinline preload="metadata">
-          <source src="videos/madi-edit.mov" type="video/quicktime">
-          Your browser cannot play this video.
-        </video>
-        <p>♡ Madi Special Edit</p>
+        <p>♡ A Special Memory</p>
       </div>
 
     </div>
+
+    <p class="video-note">
+      More memories coming soon... ♡
+    </p>
+
   </div>
 </section>
 
@@ -775,6 +755,7 @@ footer {
 <!-- FUN ZONE -->
 <section id="fun">
   <div class="container center">
+
     <div class="small-heading">TIME TO BE UNPRODUCTIVE</div>
     <h2>🎀 Fun Zone</h2>
 
@@ -844,6 +825,7 @@ footer {
 
 <!-- JAVASCRIPT -->
 <script>
+
 function openPhoto(image) {
   const lightbox = document.getElementById("lightbox");
   const fullImage = document.getElementById("lightboxImage");
@@ -904,7 +886,9 @@ document.addEventListener("keydown", function(event) {
     closePhoto();
   }
 });
+
 </script>
 
 </body>
-</html>
+        </html>
+  
