@@ -13,23 +13,20 @@
 }
 
 :root {
-  --navy: #20283b;
-  --navy-light: #303b52;
+  --bg: #171b2a;
+  --navy: #222b40;
+  --lavender: #c8a8e9;
+  --pink: #e9b9d0;
   --cream: #f5eddf;
-  --gold: #d6b982;
-  --muted: #c8bdad;
+  --muted: #c9bba8;
 }
 
 body {
   margin: 0;
-  font-family: Georgia, serif;
+  background: var(--bg);
   color: var(--cream);
-  background: var(--navy);
-  transition: background .5s, color .5s;
-}
-
-body.chaos {
-  background: #4a1732;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
 }
 
 a {
@@ -37,395 +34,407 @@ a {
   text-decoration: none;
 }
 
-button {
-  font-family: inherit;
-  cursor: pointer;
-}
-
-header {
-  min-height: 85vh;
-  background:
-    linear-gradient(rgba(15,20,33,.58), rgba(15,20,33,.85)),
-    url("class-board.jpg") center/cover;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 30px;
-}
-
-.hero-content {
-  max-width: 750px;
-}
-
-.hero-content .small {
-  letter-spacing: 5px;
-  font-size: 12px;
-  color: var(--gold);
-}
-
-.hero-content h1 {
-  font-size: clamp(42px, 9vw, 85px);
-  margin: 18px 0;
-}
-
-.hero-content p {
-  color: var(--muted);
-  line-height: 1.8;
+img, video {
+  max-width: 100%;
 }
 
 nav {
   position: sticky;
   top: 0;
-  z-index: 50;
-  background: rgba(25,32,48,.96);
-  padding: 15px 10px;
+  z-index: 100;
+  background: rgba(25, 30, 46, .96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(245,237,223,.15);
+  padding: 20px 12px;
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 8px 20px;
-  border-bottom: 1px solid rgba(214,185,130,.25);
+  gap: 12px 28px;
 }
 
 nav a {
-  font-size: 11px;
-  letter-spacing: 1px;
-  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 2px;
+  padding: 7px 2px;
   transition: .3s;
 }
 
 nav a:hover {
-  color: var(--gold);
+  color: var(--lavender);
 }
 
 section {
-  padding: 75px 7%;
-  max-width: 1200px;
+  padding: 85px 7%;
+  scroll-margin-top: 65px;
+}
+
+.container {
+  max-width: 1050px;
   margin: auto;
 }
 
-.section-label {
-  color: var(--gold);
+.center {
+  text-align: center;
+}
+
+.tag {
+  display: inline-block;
+  border: 1px solid #c8a8e9;
+  color: var(--lavender);
+  border-radius: 30px;
+  padding: 7px 14px;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+h1 {
+  font-size: clamp(48px, 9vw, 90px);
+  margin: 22px 0 8px;
+  letter-spacing: 2px;
+}
+
+h2 {
+  font-size: clamp(30px, 5vw, 44px);
+  margin: 0 0 15px;
+  letter-spacing: 2px;
+}
+
+h3 {
+  color: var(--pink);
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.small-heading {
+  color: var(--lavender);
   letter-spacing: 4px;
   font-size: 11px;
-  text-align: center;
+  margin-bottom: 15px;
 }
 
-.section-title {
-  font-size: clamp(30px, 5vw, 48px);
+.hero {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  margin: 12px 0 35px;
+  position: relative;
+  background:
+    linear-gradient(rgba(23,27,42,.78), rgba(23,27,42,.92)),
+    url("class-board.jpg") center/cover;
 }
 
-.intro {
-  max-width: 720px;
-  margin: auto;
-  text-align: center;
-  line-height: 2;
+.hero-content {
+  padding: 40px 15px;
+}
+
+.hero .nonchalant {
+  font-style: italic;
+  color: var(--lavender);
+  font-size: clamp(24px, 5vw, 38px);
+}
+
+.hero p {
+  max-width: 550px;
+  margin: 20px auto;
+  line-height: 1.9;
   color: var(--muted);
 }
 
-.divider {
-  width: 65px;
-  height: 1px;
-  background: var(--gold);
-  margin: 35px auto;
-}
-
-/* MUSIC */
-
-.music-box {
-  max-width: 650px;
-  margin: auto;
-  text-align: center;
-  background: var(--navy-light);
-  padding: 25px;
-  border-radius: 15px;
-}
-
-.music-box iframe {
-  width: 100%;
-  height: 352px;
-  border: 0;
-  border-radius: 12px;
-}
-
-.spotify-link {
+.main-button {
   display: inline-block;
-  margin-top: 20px;
-  padding: 12px 22px;
-  border: 1px solid var(--gold);
+  background: var(--lavender);
+  color: #202438;
+  padding: 14px 25px;
   border-radius: 30px;
-  color: var(--gold);
-  font-size: 13px;
-}
-
-/* GALLERY */
-
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
-}
-
-.gallery img {
-  width: 100%;
-  height: 260px;
-  object-fit: cover;
-  border-radius: 12px;
-  cursor: pointer;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-top: 20px;
   transition: .3s;
 }
 
-.gallery img:hover {
-  transform: translateY(-5px);
-  filter: brightness(.8);
+.main-button:hover {
+  transform: translateY(-4px);
+  background: var(--pink);
 }
 
-/* MADI */
-
-.madi-section {
-  background: rgba(214,185,130,.06);
-  border-top: 1px solid rgba(214,185,130,.2);
-  border-bottom: 1px solid rgba(214,185,130,.2);
-  max-width: none;
+.soft-section {
+  background: var(--navy);
 }
 
-.madi-inner {
-  max-width: 1100px;
-  margin: auto;
+.card {
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(245,237,223,.12);
+  border-radius: 20px;
+  padding: 28px;
+  backdrop-filter: blur(10px);
 }
 
-.madi-photo {
-  display: block;
-  width: min(100%, 350px);
-  height: 400px;
-  object-fit: cover;
-  margin: 0 auto 35px;
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 20px;
+  margin-top: 35px;
+}
+
+.card p {
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.spotify-box {
+  max-width: 650px;
+  margin: 35px auto;
+  overflow: hidden;
   border-radius: 18px;
-  border: 1px solid var(--gold);
 }
 
-.letter {
+.spotify-box iframe {
+  width: 100%;
+  height: 352px;
+  border: none;
+}
+
+.song-note {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 18px;
+  margin-top: 35px;
+}
+
+.photo-card {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(245,237,223,.12);
+  border-radius: 17px;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.photo-card:hover {
+  transform: translateY(-5px);
+}
+
+.photo-card img {
+  display: block;
+  width: 100%;
+  height: 245px;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.photo-card p {
+  padding: 0 15px 12px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.board-photo {
+  width: 100%;
+  max-height: 480px;
+  object-fit: contain;
+  background: rgba(0,0,0,.2);
+  border-radius: 18px;
+  margin-top: 25px;
+}
+
+.message-box {
   max-width: 750px;
-  margin: auto;
-  padding: 30px;
-  background: var(--navy-light);
-  border-radius: 15px;
+  margin: 35px auto 0;
+  padding: 35px;
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(200,168,233,.25);
+  border-radius: 25px;
   line-height: 2;
   color: var(--muted);
   text-align: center;
 }
 
-.letter h3 {
-  color: var(--gold);
-  font-size: 25px;
+.madi-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: 35px;
+  margin: 40px 0;
+}
+
+.madi-profile img {
+  width: 100%;
+  height: 370px;
+  object-fit: cover;
+  border-radius: 22px;
+}
+
+.madi-letter {
+  line-height: 2;
+  color: var(--muted);
+  font-size: 14px;
 }
 
 .video-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
   gap: 20px;
   margin-top: 35px;
 }
 
 .video-card {
-  background: var(--navy-light);
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(245,237,223,.12);
+  border-radius: 18px;
   padding: 12px;
-  border-radius: 13px;
   overflow: hidden;
 }
 
 .video-card video {
   width: 100%;
-  max-height: 380px;
-  background: #111;
-  border-radius: 9px;
+  display: block;
+  background: #090b12;
+  border-radius: 12px;
+  max-height: 400px;
 }
 
 .video-card p {
   text-align: center;
-  color: var(--gold);
+  color: var(--muted);
   font-size: 13px;
+  padding: 5px;
 }
 
-.surprise-button,
-.main-button {
-  display: block;
-  margin: 30px auto 0;
-  padding: 13px 24px;
-  border: 1px solid var(--gold);
-  border-radius: 30px;
-  background: transparent;
-  color: var(--gold);
-  font-size: 14px;
-  transition: .3s;
-}
-
-.surprise-button:hover,
-.main-button:hover {
-  background: var(--gold);
-  color: var(--navy);
-}
-
-#surpriseMessage {
-  display: none;
-  max-width: 600px;
-  margin: 25px auto;
-  text-align: center;
-  color: var(--gold);
-  line-height: 2;
-}
-
-/* MEMORIES */
-
-.memory-card {
-  max-width: 750px;
-  margin: auto;
-  text-align: center;
-  background: var(--navy-light);
-  padding: 35px;
-  border-radius: 15px;
-  line-height: 2;
-  color: var(--muted);
-}
-
-/* FUN ZONE */
-
-.fun-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
-}
-
-.fun-card {
-  background: var(--navy-light);
-  border: 1px solid rgba(214,185,130,.2);
-  border-radius: 14px;
-  padding: 25px;
-  text-align: center;
-}
-
-.fun-card h3 {
-  color: var(--gold);
-}
-
-.fun-card p {
-  color: var(--muted);
-  line-height: 1.7;
-  font-size: 14px;
-}
-
-.fun-card button {
-  border: 1px solid var(--gold);
-  background: transparent;
-  color: var(--gold);
+.fun-area {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(200,168,233,.25);
   border-radius: 25px;
-  padding: 10px 18px;
-  margin-top: 10px;
+  padding: 25px;
+  max-width: 650px;
+  margin: 35px auto;
 }
 
-.fun-card button:hover {
-  background: var(--gold);
-  color: var(--navy);
-}
-
-#clickCount {
-  color: var(--gold);
-  font-size: 30px;
-}
-
-#runawayButton {
+.game-arena {
+  height: 250px;
+  background: rgba(200,168,233,.08);
+  border: 1px dashed var(--lavender);
+  border-radius: 18px;
   position: relative;
+  overflow: hidden;
+  margin-top: 20px;
 }
 
-#prankMessage {
-  color: var(--gold);
+#runButton {
+  position: absolute;
+  left: 40%;
+  top: 40%;
+  border: none;
+  background: var(--pink);
+  color: #252b3d;
+  padding: 13px 18px;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .15s;
+}
+
+#runMessage {
+  color: var(--lavender);
   min-height: 30px;
+  line-height: 1.7;
   margin-top: 15px;
 }
 
-/* IMAGE VIEWER */
+#uselessButton {
+  width: 100%;
+  max-width: 330px;
+  padding: 18px 20px;
+  border: none;
+  border-radius: 50px;
+  background: var(--lavender);
+  color: #252b3d;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
 
-#imageViewer {
+#uselessButton:hover {
+  transform: translateY(-3px);
+}
+
+footer {
+  background: #111522;
+  padding: 35px 15px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 1px;
+  line-height: 2;
+}
+
+#lightbox {
   display: none;
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: 999;
   background: rgba(0,0,0,.92);
   align-items: center;
   justify-content: center;
   padding: 20px;
 }
 
-#imageViewer img {
+#lightbox img {
   max-width: 95%;
   max-height: 85vh;
+  object-fit: contain;
   border-radius: 10px;
 }
 
-#closeViewer {
+#closeLightbox {
   position: absolute;
-  top: 20px;
+  top: 18px;
   right: 25px;
-  font-size: 35px;
   color: white;
-  cursor: pointer;
-}
-
-/* FAKE CRASH */
-
-#crashScreen {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  background: #090b12;
-  color: #f5eddf;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 25px;
-}
-
-.crash-content h1 {
-  color: #d6b982;
   font-size: 35px;
+  cursor: pointer;
+  background: none;
+  border: none;
 }
 
-footer {
-  text-align: center;
-  padding: 35px 15px;
-  background: #171e2e;
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 2px;
-  line-height: 2;
-}
-
-@media(max-width: 600px) {
-  section {
-    padding: 60px 6%;
-  }
-
+@media(max-width:650px) {
   nav {
-    gap: 12px;
+    gap: 8px 15px;
+    padding: 15px 8px;
   }
 
   nav a {
-    font-size: 9px;
+    font-size: 10px;
+    letter-spacing: 1px;
   }
 
-  .gallery img {
-    height: 220px;
+  section {
+    padding: 65px 6%;
   }
 
-  .madi-photo {
-    height: 330px;
+  .madi-profile {
+    grid-template-columns: 1fr;
   }
 
-  .letter {
-    padding: 22px;
+  .madi-profile img {
+    height: 300px;
+  }
+
+  .message-box {
+    padding: 23px;
   }
 }
 </style>
@@ -433,18 +442,7 @@ footer {
 
 <body>
 
-<header id="home">
-  <div class="hero-content">
-    <div class="small">A LITTLE SPACE FOR OUR LITTLE WORLD</div>
-    <h1>3DSH09 nonchalant ♡</h1>
-    <p>
-      Not just a class. Not just a bunch of people.
-      A collection of memories we didn't know we'd miss.
-    </p>
-    <a href="#about" class="spotify-link">EXPLORE OUR WORLD ↓</a>
-  </div>
-</header>
-
+<!-- NAVIGATION -->
 <nav>
   <a href="#home">HOME</a>
   <a href="#about">ABOUT</a>
@@ -455,127 +453,213 @@ footer {
   <a href="#fun">FUN ZONE</a>
 </nav>
 
+<!-- HOME -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="tag">A LITTLE CORNER OF OUR WORLD ♡</span>
+
+    <h1>3DSH09</h1>
+
+    <div class="nonchalant">nonchalant.</div>
+
+    <p>
+      Different personalities, different stories,
+      but one unforgettable journey. ♡
+      <br>
+      Welcome to our little world.
+    </p>
+
+    <a href="#about" class="main-button">EXPLORE OUR WORLD ↓</a>
+  </div>
+</section>
+
 <!-- ABOUT -->
+<section id="about" class="soft-section">
+  <div class="container center">
+    <div class="small-heading">GET TO KNOW US</div>
+    <h2>♡ About Us</h2>
 
-<section id="about">
-  <div class="section-label">THE PEOPLE, THE CHAOS, THE STORY</div>
-  <h2 class="section-title">About Us ♡</h2>
+    <p class="subtitle">
+      Not just classmates, but a collection of people
+      who somehow became part of each other's stories.
+    </p>
 
-  <p class="intro">
-    Welcome to our little corner of the internet.
-    A place where random moments become favourite memories,
-    ordinary days become stories, and the people around us
-    make everything a little more meaningful.
+    <div class="about-grid">
+      <div class="card">
+        <h3>♡ Our Class</h3>
+        <p>
+          3DSH09 — a little group of different personalities
+          brought together by one journey.
+        </p>
+      </div>
 
-    <br><br>
-    We may be nonchalant most of the time,
-    but somehow these memories mean a lot.
-  </p>
+      <div class="card">
+        <h3>✦ Our Personalities</h3>
+        <p>
+          Some loud, some quiet, some chaotic,
+          some mysterious. Somehow, it works.
+        </p>
+      </div>
 
-  <div class="divider"></div>
+      <div class="card">
+        <h3>☾ Our Journey</h3>
+        <p>
+          Every ordinary day became a memory
+          worth keeping.
+        </p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- MUSIC -->
-
 <section id="music">
-  <div class="section-label">OUR CLASS SOUNDTRACK</div>
-  <h2 class="section-title">Press Play ♫</h2>
+  <div class="container center">
+    <div class="small-heading">OUR LITTLE SOUNDTRACK</div>
+    <h2>🎧 Our Class Playlist</h2>
 
-  <div class="music-box">
-    <p class="intro">
-      Every memory deserves a soundtrack.
-      Here's a little playlist for our class.
+    <p class="subtitle">
+      Every memory deserves its own soundtrack.
     </p>
 
-    <iframe
-      src="https://open.spotify.com/embed/playlist/0hd6dRKRfAvXyPWr748rSU"
-      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-      loading="lazy">
-    </iframe>
+    <div class="spotify-box">
+      <iframe
+        src="https://open.spotify.com/embed/playlist/0hd6dRKRfAvXyPWr748rSU?utm_source=generator"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy">
+      </iframe>
+    </div>
 
-    <a
-      class="spotify-link"
-      href="https://open.spotify.com/playlist/0hd6dRKRfAvXyPWr748rSU"
-      target="_blank">
-      OPEN IN SPOTIFY ↗
+    <h3>💜 Our Favourite Songs</h3>
+
+    <p class="song-note">
+      Got a song that reminds you of us?
+      Add it to our little collection.
+    </p>
+
+    <!-- Replace this link when you have your song form -->
+    <a href="#" class="main-button"
+       onclick="alert('Song suggestion link coming soon!'); return false;">
+      SUGGEST A SONG ♡
     </a>
   </div>
 </section>
 
 <!-- GALLERY -->
+<section id="gallery" class="soft-section">
+  <div class="container center">
+    <div class="small-heading">PICTURES SPEAK LOUDER</div>
+    <h2>📸 Our Little Gallery</h2>
 
-<section id="gallery">
-  <div class="section-label">LITTLE MOMENTS, BIG MEMORIES</div>
-  <h2 class="section-title">Photo Dump 📸</h2>
+    <p class="subtitle">
+      A few moments that deserve a permanent place here.
+      Tap any photo to view it.
+    </p>
 
-  <p class="intro">
-    Random pictures that somehow became memories worth keeping.
-    Tap any picture to view it.
-  </p>
+    <div class="gallery-grid">
 
-  <div class="divider"></div>
+      <div class="photo-card">
+        <img src="IMG_20260922_233603_725.jpg"
+             alt="Class memory 1" onclick="openPhoto(this)">
+        <p>♡ Class Moments</p>
+      </div>
 
-  <div class="gallery">
-    <img src="IMG_20260922_233603_725.jpg" alt="Class memory 1" onclick="openImage(this)">
-    <img src="IMG_20260922_233624_086.jpg" alt="Class memory 2" onclick="openImage(this)">
-    <img src="IMG_20260922_233634_605.jpg" alt="Class memory 3" onclick="openImage(this)">
-    <img src="IMG_20260922_233730_961.jpg" alt="Class memory 4" onclick="openImage(this)">
-    <img src="IMG_20260922_233917_326.jpg" alt="Class memory 5" onclick="openImage(this)">
-    <img src="IMG_20261013_124904_925.jpg" alt="Class memory 6" onclick="openImage(this)">
+      <div class="photo-card">
+        <img src="IMG_20260922_233624_086.jpg"
+             alt="Class memory 2" onclick="openPhoto(this)">
+        <p>✦ Random Moments</p>
+      </div>
+
+      <div class="photo-card">
+        <img src="IMG_20260922_233634_605.jpg"
+             alt="Class memory 3" onclick="openPhoto(this)">
+        <p>☾ Our Events</p>
+      </div>
+
+      <div class="photo-card">
+        <img src="IMG_20260922_233730_961.jpg"
+             alt="Class memory 4" onclick="openPhoto(this)">
+        <p>♡ Throwbacks</p>
+      </div>
+
+      <div class="photo-card">
+        <img src="IMG_20260922_233917_326.jpg"
+             alt="Class memory 5" onclick="openPhoto(this)">
+        <p>✧ Unforgettable Days</p>
+      </div>
+
+      <div class="photo-card">
+        <img src="IMG_20261013_124904_925.jpg"
+             alt="Class memory 6" onclick="openPhoto(this)">
+        <p>♡ Just Us</p>
+      </div>
+
+    </div>
+
+    <h3 style="margin-top:55px;">Our Class Board ♡</h3>
+
+    <img class="board-photo"
+         src="class-board.jpg"
+         alt="3DSH09 class board"
+         onclick="openPhoto(this)">
   </div>
 </section>
 
 <!-- MADI'S CORNER -->
+<section id="madi">
+  <div class="container center">
+    <div class="small-heading">A SPECIAL LITTLE SPACE</div>
+    <h2>♡ Madi's Corner</h2>
 
-<section id="madi" class="madi-section">
-  <div class="madi-inner">
+    <p class="subtitle">
+      Because some people deserve their own little corner.
+    </p>
 
-    <div class="section-label">A SPECIAL LITTLE SPACE</div>
-    <h2 class="section-title">Madi's Corner ♡</h2>
+    <div class="madi-profile">
 
-    <img
-      src="madi-photo.jpg"
-      alt="Madi"
-      class="madi-photo">
+      <img src="madi-photo.jpg" alt="Madi">
 
-    <div class="letter">
-      <h3>To Madi, ♡</h3>
+      <div class="card" style="text-align:left;">
+        <h3>Dear Madi, ♡</h3>
 
-      <p>
-        Some people deserve their own little corner,
-        and this one is yours.
+        <div class="madi-letter">
+          This little space is dedicated to you.
 
-        <br><br>
+          <br><br>
 
-        This is a collection of the edits, moments,
-        and little things that remind us of you.
-        Maybe they're just videos and pictures,
-        but each one carries a little piece of a memory.
+          Thank you for being part of our memories.
+          For all the little moments, the laughter,
+          the random things and everything in between.
 
-        <br><br>
+          <br><br>
 
-        Thank you for being part of this chapter.
-        I hope whenever you visit this page,
-        you'll remember that you are appreciated
-        more than words can explain.
+          Maybe one day, when we look back at this website,
+          we'll remember how beautiful these ordinary
+          moments actually were.
 
-        <br><br>
+          <br><br>
 
-        Here's to you, Madi.
-        Stay wonderful, always. ♡
-      </p>
+          You deserve to be remembered too.
 
-      <p style="color:var(--gold)">— With love, 3DSH09</p>
+          <br><br>
+
+          With love,
+          <br>
+          3DSH09 nonchalant ♡
+        </div>
+      </div>
+
     </div>
 
-    <div class="divider"></div>
+    <div class="small-heading" style="margin-top:65px;">
+      LITTLE VIDEOS, BIG MEMORIES
+    </div>
 
-    <div class="section-label">A COLLECTION OF YOU</div>
-    <h2 class="section-title">Madi's Edits 🎬</h2>
+    <h2>🎬 Madi's Video Collection</h2>
 
-    <p class="intro">
-      Eight little edits, saved in one place.
-      Take your time and enjoy watching them.
+    <p class="subtitle">
+      All the videos in one place.
+      Press play and enjoy!
     </p>
 
     <div class="video-grid">
@@ -583,344 +667,243 @@ footer {
       <div class="video-card">
         <video controls playsinline preload="metadata">
           <source src="videos/madi-edit-01.mp4" type="video/mp4">
+          Your browser cannot play this video.
         </video>
-        <p>EDIT NO. 01 ♡</p>
+        <p>♡ Madi Edit 01</p>
       </div>
 
       <div class="video-card">
         <video controls playsinline preload="metadata">
           <source src="videos/madi-edit-02.mp4" type="video/mp4">
+          Your browser cannot play this video.
         </video>
-        <p>EDIT NO. 02 ♡</p>
+        <p>♡ Madi Edit 02</p>
       </div>
 
       <div class="video-card">
         <video controls playsinline preload="metadata">
           <source src="videos/madi-edit-03.mp4" type="video/mp4">
+          Your browser cannot play this video.
         </video>
-        <p>EDIT NO. 03 ♡</p>
+        <p>♡ Madi Edit 03</p>
       </div>
 
       <div class="video-card">
         <video controls playsinline preload="metadata">
           <source src="videos/madi-edit-04.mp4" type="video/mp4">
+          Your browser cannot play this video.
         </video>
-        <p>EDIT NO. 04 ♡</p>
+        <p>♡ Madi Edit 04</p>
       </div>
 
       <div class="video-card">
         <video controls playsinline preload="metadata">
           <source src="videos/madi-edit-05.mp4" type="video/mp4">
+          Your browser cannot play this video.
         </video>
-        <p>EDIT NO. 05 ♡</p>
+        <p>♡ Madi Edit 05</p>
       </div>
 
       <div class="video-card">
         <video controls playsinline preload="metadata">
           <source src="videos/madi-edit-06.mp4" type="video/mp4">
+          Your browser cannot play this video.
         </video>
-        <p>EDIT NO. 06 ♡</p>
+        <p>♡ Madi Edit 06</p>
       </div>
 
       <div class="video-card">
         <video controls playsinline preload="metadata">
           <source src="videos/madi-edit-07.mp4" type="video/mp4">
+          Your browser cannot play this video.
         </video>
-        <p>EDIT NO. 07 ♡</p>
+        <p>♡ Madi Edit 07</p>
       </div>
 
       <div class="video-card">
         <video controls playsinline preload="metadata">
           <source src="videos/madi-edit.mov" type="video/quicktime">
+          Your browser cannot play this video.
         </video>
-        <p>THE BONUS EDIT ♡</p>
+        <p>♡ Madi Special Edit</p>
       </div>
 
     </div>
-
-    <button class="surprise-button" onclick="showSurprise()">
-      OPEN YOUR LITTLE SURPRISE ✨
-    </button>
-
-    <div id="surpriseMessage">
-      <h3>Surprise, Madi! ♡</h3>
-      <p>
-        If you're reading this, just know that someone
-        took the time to make this little corner for you.
-        You are part of the memories, and that's something
-        worth keeping.
-      </p>
-      <p>Never forget how appreciated you are. ♡</p>
-    </div>
-
   </div>
 </section>
 
 <!-- MEMORIES -->
+<section id="memories" class="soft-section">
+  <div class="container center">
+    <div class="small-heading">SOMETHING TO REMEMBER</div>
+    <h2>💌 Our Memories</h2>
 
-<section id="memories">
-  <div class="section-label">SOMETHING TO REMEMBER</div>
-  <h2 class="section-title">Dear 3DSH09,</h2>
+    <div class="message-box">
+      <h3>To everyone who made this journey memorable...</h3>
 
-  <div class="memory-card">
-    <p>
-      One day, all of this will become a memory.
-
-      <br><br>
-
-      The random conversations, the laughter,
-      the little jokes, the pictures we took,
-      and even the ordinary days we barely noticed.
+      Thank you for being part of this chapter of life.
 
       <br><br>
 
-      We might not remember every single detail,
-      but hopefully this little website will remind us
-      that we were once here, together.
+      We may not remember every single day,
+      every conversation or every little detail.
+
+      But hopefully, we'll always remember
+      how it felt to be here, together.
 
       <br><br>
 
-      Wherever life takes us next,
-      a little part of this chapter will always stay.
-    </p>
+      One day, we'll all go our separate ways.
+      Different places, different dreams,
+      different versions of ourselves.
 
-    <h3 style="color:var(--gold)">3DSH09, forever a chapter. ♡</h3>
+      <br><br>
+
+      But somewhere in our camera rolls,
+      our playlists and this little website,
+      3DSH09 will always exist.
+
+      <br><br>
+
+      <span style="color:var(--lavender);">
+        Once 3DSH09, always 3DSH09. ♡
+      </span>
+    </div>
   </div>
 </section>
 
 <!-- FUN ZONE -->
-
 <section id="fun">
-  <div class="section-label">PLEASE DON'T TAKE THIS SERIOUSLY</div>
-  <h2 class="section-title">The Fun Zone 🌀</h2>
+  <div class="container center">
+    <div class="small-heading">TIME TO BE UNPRODUCTIVE</div>
+    <h2>🎀 Fun Zone</h2>
 
-  <p class="intro">
-    Absolutely no purpose. Just unnecessary entertainment.
-  </p>
+    <p class="subtitle">
+      No purpose. No benefits. Just vibes.
+    </p>
 
-  <div class="divider"></div>
+    <div class="fun-area">
+      <h3>Catch Me If You Can ♡</h3>
 
-  <div class="fun-grid">
-
-    <div class="fun-card">
-      <h3>The Useless Button</h3>
-      <p>
-        A button that does absolutely nothing.
-        Or maybe not?
+      <p class="song-note">
+        Try to catch the button. I dare you.
       </p>
 
-      <div id="clickCount">0</div>
-      <p>times clicked</p>
+      <div class="game-arena" id="gameArena">
+        <button id="runButton"
+                onclick="caughtButton()"
+                onmouseenter="moveButton()">
+          CATCH ME!
+        </button>
+      </div>
 
-      <button onclick="uselessClick()">CLICK ME</button>
+      <p id="runMessage">
+        Ready? Let's see if you can catch it.
+      </p>
     </div>
 
-    <div class="fun-card">
-      <h3>Prank Machine</h3>
-      <p>Press a button. Regret your decision.</p>
+    <div class="fun-area">
+      <h3>Important Question</h3>
 
-      <button onclick="prank('virus')">Fake Virus</button>
-      <button onclick="prank('hack')">Fake Hacking</button>
-      <button onclick="prank('loading')">Fake Loading</button>
-      <button onclick="prank('error')">Fake Error</button>
-
-      <div id="prankMessage"></div>
-    </div>
-
-    <div class="fun-card">
-      <h3>Catch Me If You Can</h3>
-      <p>
-        Try to click the button.
-        I don't think you can.
+      <p class="song-note">
+        Is 3DSH09 the best class ever?
       </p>
 
-      <button id="runawayButton">CLICK ME!</button>
-    </div>
+      <button id="uselessButton" onclick="pressUseless()">
+        YES, OBVIOUSLY ♡
+      </button>
 
-    <div class="fun-card">
-      <h3>THE CHAOS BUTTON</h3>
-      <p>
-        This might be a terrible idea.
-        You've been warned.
+      <p id="uselessMessage" class="subtitle">
+        Choose wisely.
       </p>
-
-      <button onclick="activateChaos()">UNLEASH CHAOS</button>
-      <button onclick="fakeCrash()">DESTROY EVERYTHING</button>
     </div>
 
   </div>
 </section>
 
+<!-- FOOTER -->
 <footer>
-  MADE WITH LOVE & A LITTLE BIT OF CHAOS ♡
+  <div style="font-size:25px;color:var(--lavender);">
+    3DSH09 ♡
+  </div>
+
+  Made with ♡ by 3DSH09 nonchalant.
   <br>
-  3DSH09 © 2026
+  A little corner of our memories.
+  <br><br>
+  © 2026 — Forever a little nonchalant.
 </footer>
 
-<!-- IMAGE VIEWER -->
+<!-- PHOTO VIEWER -->
+<div id="lightbox" onclick="closePhoto()">
+  <button id="closeLightbox"
+          onclick="closePhoto()">&times;</button>
 
-<div id="imageViewer" onclick="closeImage()">
-  <span id="closeViewer">&times;</span>
-  <img id="expandedImage" src="" alt="Expanded photo">
+  <img id="lightboxImage" src="" alt="Full size photo">
 </div>
 
-<!-- FAKE CRASH SCREEN -->
-
-<div id="crashScreen">
-  <div class="crash-content">
-    <h1>OOPS.</h1>
-    <p>3DSH09 has experienced too much chaos.</p>
-    <p>Just kidding. Your website is perfectly fine.</p>
-    <button class="main-button" onclick="restoreWebsite()">
-      RESTORE EVERYTHING
-    </button>
-  </div>
-</div>
-
+<!-- JAVASCRIPT -->
 <script>
+function openPhoto(image) {
+  const lightbox = document.getElementById("lightbox");
+  const fullImage = document.getElementById("lightboxImage");
 
-/* IMAGE VIEWER */
-
-function openImage(image) {
-  document.getElementById("imageViewer").style.display = "flex";
-  document.getElementById("expandedImage").src = image.src;
+  fullImage.src = image.src;
+  lightbox.style.display = "flex";
 }
 
-function closeImage() {
-  document.getElementById("imageViewer").style.display = "none";
+function closePhoto() {
+  document.getElementById("lightbox").style.display = "none";
 }
-
-/* MADI SURPRISE */
-
-function showSurprise() {
-  const message = document.getElementById("surpriseMessage");
-
-  if (message.style.display === "block") {
-    message.style.display = "none";
-  } else {
-    message.style.display = "block";
-    message.scrollIntoView({ behavior: "smooth", block: "center" });
-  }
-}
-
-/* USELESS BUTTON */
-
-let clicks = Number(localStorage.getItem("classClicks")) || 0;
-
-const clickCount = document.getElementById("clickCount");
-clickCount.textContent = clicks;
-
-function uselessClick() {
-  clicks++;
-  localStorage.setItem("classClicks", clicks);
-  clickCount.textContent = clicks;
-
-  const messages = [
-    "Why?",
-    "Again?",
-    "You have free time huh?",
-    "This is getting concerning.",
-    "Please stop.",
-    "I said STOP.",
-    "The button is tired.",
-    "You win. Happy now?",
-    "Legendary button destroyer.",
-    "Okay, enough bro lek lek"
-  ];
-
-  const message = messages[Math.min(clicks - 1, messages.length - 1)];
-  alert(message);
-
-  if (clicks === 10) {
-    document.body.classList.add("chaos");
-  }
-}
-
-/* PRANK MACHINE */
-
-function prank(type) {
-  const output = document.getElementById("prankMessage");
-
-  const messages = {
-    virus: "⚠️ FAKE ALERT: 999 viruses detected. Just kidding.",
-    hack: "SYSTEM HACKING... 1%... 2%... FAILED 😭",
-    loading: "Loading your brain cells... please wait...",
-    error: "ERROR 404: Common sense not found."
-  };
-
-  output.textContent = messages[type];
-}
-
-/* RUNAWAY BUTTON */
-
-const runaway = document.getElementById("runawayButton");
 
 function moveButton() {
-  const maxX = Math.max(0, window.innerWidth - runaway.offsetWidth - 30);
-  const maxY = Math.max(0, window.innerHeight - runaway.offsetHeight - 30);
+  const btn = document.getElementById("runButton");
+  const area = document.getElementById("gameArena");
 
-  runaway.style.position = "fixed";
-  runaway.style.left = Math.random() * maxX + "px";
-  runaway.style.top = Math.random() * maxY + "px";
-  runaway.style.zIndex = "90";
+  const maxX = Math.max(0, area.clientWidth - btn.offsetWidth);
+  const maxY = Math.max(0, area.clientHeight - btn.offsetHeight);
+
+  btn.style.left = Math.random() * maxX + "px";
+  btn.style.top = Math.random() * maxY + "px";
+
+  document.getElementById("runMessage").textContent =
+    "HAHA! TOO SLOW. 💀";
 }
 
-runaway.addEventListener("mouseover", moveButton);
-runaway.addEventListener("touchstart", function(event) {
-  event.preventDefault();
-  moveButton();
+function caughtButton() {
+  document.getElementById("runMessage").textContent =
+    "IMPOSSIBLE. YOU ACTUALLY CAUGHT IT! 🎉";
+
+  const btn = document.getElementById("runButton");
+  btn.textContent = "YOU WON!";
+
+  setTimeout(() => {
+    btn.textContent = "CATCH ME!";
+  }, 1500);
+}
+
+let clickCount = 0;
+
+function pressUseless() {
+  clickCount++;
+
+  const messages = [
+    "CORRECT ANSWER. NO DEBATE. ♡",
+    "I KNEW YOU HAD GOOD TASTE.",
+    "3DSH09 SUPREMACY!",
+    "YOU GET IT. YOU REALLY GET IT.",
+    "THIS BUTTON HAS SERVED ITS PURPOSE."
+  ];
+
+  document.getElementById("uselessMessage").textContent =
+    messages[(clickCount - 1) % messages.length];
+}
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    closePhoto();
+  }
 });
-
-/* CHAOS MODE */
-
-function activateChaos() {
-  document.body.classList.toggle("chaos");
-  alert("WELCOME TO THE CHAOS ZONE.");
-}
-
-/* FAKE CRASH */
-
-function fakeCrash() {
-  document.getElementById("crashScreen").style.display = "flex";
-}
-
-function restoreWebsite() {
-  document.getElementById("crashScreen").style.display = "none";
-  document.body.classList.remove("chaos");
-
-  runaway.style.position = "relative";
-  runaway.style.left = "auto";
-  runaway.style.top = "auto";
-}
-
-</script>
-
-</body>
-</html>
-nst result = personalities[resultIndex];
-
-  document.getElementById("result-emoji").textContent =
-    result.emoji;
-
-  document.getElementById("result-title").textContent =
-    result.title;
-
-  document.getElementById("result-description").textContent =
-    result.description;
-
-}
-
-/* RESTART QUIZ */
-function restartQuiz() {
-
-  document.getElementById("quiz-result").style.display = "none";
-  document.getElementById("quiz-start").style.display = "block";
-
-  currentQuestion = 0;
-  scores = [0, 0, 0, 0, 0, 0];
-
-}
-
 </script>
 
 </body>
