@@ -206,6 +206,109 @@ button:hover { background: #f5eddf; }
   background: #a9ffb0;
 }
 
+/* CHAOS MODE */
+
+@keyframes websiteShake {
+  0% { transform: translate(0,0) rotate(0); }
+  20% { transform: translate(-8px,5px) rotate(-1deg); }
+  40% { transform: translate(8px,-5px) rotate(1deg); }
+  60% { transform: translate(-6px,3px) rotate(-1deg); }
+  80% { transform: translate(6px,-3px) rotate(1deg); }
+  100% { transform: translate(0,0) rotate(0); }
+}
+
+@keyframes buttonFall {
+  0% { transform: translateY(0) rotate(0); }
+  30% { transform: translateY(40px) rotate(20deg); }
+  100% { transform: translateY(500px) rotate(180deg); opacity: 0; }
+}
+
+@keyframes textGlitch {
+  0% { transform: translate(0); }
+  25% { transform: translate(5px,-4px) rotate(2deg); }
+  50% { transform: translate(-6px,4px) rotate(-2deg); }
+  75% { transform: translate(4px,3px) rotate(1deg); }
+  100% { transform: translate(0); }
+}
+
+@keyframes cardTilt {
+  0% { transform: rotate(0); }
+  30% { transform: rotate(3deg) translateX(10px); }
+  60% { transform: rotate(-4deg) translateX(-10px); }
+  100% { transform: rotate(2deg); }
+}
+
+body.chaos-mode {
+  animation: websiteShake .18s infinite;
+  background: #080b12;
+}
+
+body.chaos-mode section,
+body.chaos-mode header {
+  animation: cardTilt .5s infinite alternate;
+}
+
+body.chaos-mode h1,
+body.chaos-mode h2,
+body.chaos-mode p {
+  animation: textGlitch .25s infinite;
+}
+
+body.chaos-mode nav {
+  transform: rotate(2deg);
+  background: #090d17;
+}
+
+body.chaos-mode .card {
+  animation: cardTilt .4s infinite alternate;
+}
+
+body.chaos-mode #uselessButton {
+  animation: buttonFall 1.5s forwards;
+}
+
+#crashOverlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #080a0f;
+  color: #ff6464;
+  font-family: monospace;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 25px;
+}
+
+#crashOverlay h1 {
+  font-size: clamp(35px, 10vw, 65px);
+  margin: 10px;
+  letter-spacing: 3px;
+}
+
+#crashOverlay p {
+  color: #ddd;
+  line-height: 2;
+  max-width: 450px;
+}
+
+#restoreButton {
+  margin-top: 25px;
+  padding: 17px 28px;
+  background: #e5c9a4;
+  color: #20283c;
+  font-size: 14px;
+}
+
+.crashTag {
+  border: 1px solid #ff6464;
+  padding: 8px 15px;
+  color: #ff6464;
+  letter-spacing: 3px;
+}
+
 footer {
   text-align: center;
   padding: 35px;
@@ -358,6 +461,29 @@ footer {
   <button id="prankClose" onclick="closePrank()">OKAY, I'M NOT PANICKING</button>
 </div>
 
+<!-- FAKE CRASH SCREEN -->
+<div id="crashOverlay">
+  <span class="crashTag">3DSH09 SYSTEM</span>
+  <h1>💀 SYSTEM FAILURE</h1>
+  <p>
+    OOPS! YOUR WEBSITE HAS STOPPED BEHAVING.
+    <br><br>
+    ERROR CODE: 3DSH09-CHAOS
+    <br>
+    BUTTON STATUS: FALLEN
+    <br>
+    COMMON SENSE: NOT FOUND
+    <br><br>
+    HAHAHAHAHA. YOU GOT PRANKED.
+  </p>
+  <button id="restoreButton" onclick="restoreWebsite()">
+    RESTORE MY WEBSITE ♡
+  </button>
+  <p style="font-size:10px;color:#888;">
+    THIS IS A FAKE CRASH. YOUR DEVICE IS SAFE.
+  </p>
+</div>
+
 <footer>
   MADE WITH LOVE & A LITTLE BIT OF CHAOS
   <br><br>
@@ -375,6 +501,8 @@ function closeImage() {
 }
 
 let clicks = Number(localStorage.getItem("classClicks")) || 0;
+let chaosClicks = 0;
+let chaosStarted = false;
 
 const funnyMessages = [
   "I TOLD YOU NOT TO CLICK.",
@@ -395,30 +523,87 @@ function updateClicks() {
 }
 
 function clickUseless() {
+  if (chaosStarted) return;
+
   clicks++;
+  chaosClicks++;
   updateClicks();
 
   let msg = funnyMessages[
     Math.floor(Math.random() * funnyMessages.length)
   ];
 
-  if (clicks === 1) msg = "I TOLD YOU NOT TO CLICK.";
-  if (clicks === 5) msg = "⚠️ WARNING: Excessive clicking detected.";
-  if (clicks === 10) msg = "Achievement unlocked: Professional button destroyer.";
-  if (clicks === 20) msg = "TWENTY CLICKS. PLEASE SEEK A HOBBY.";
-  if (clicks === 50) msg = "🏆 YOU WON ABSOLUTELY NOTHING.";
+  if (chaosClicks === 1) {
+    msg = "I TOLD YOU NOT TO CLICK.";
+  }
+
+  if (chaosClicks === 2) {
+    msg = "WHY IS THE BUTTON SHAKING? 😭";
+  }
+
+  if (chaosClicks === 3) {
+    msg = "SYSTEM WARNING: SOMETHING IS WRONG.";
+    document.body.style.filter = "brightness(0.7)";
+  }
+
+  if (chaosClicks === 4) {
+    msg = "⚠️ FINAL WARNING. DO NOT PRESS AGAIN.";
+  }
 
   document.getElementById("funMessage").textContent = msg;
 
   const btn = document.getElementById("uselessButton");
-  btn.textContent = clicks >= 10 ? "WHY ARE YOU STILL HERE 😭" : "DON'T CLICK ME 💀";
 
-  if (clicks >= 50) {
-    btn.textContent = "YOU WON NOTHING 🏆";
+  if (chaosClicks === 2) {
+    btn.style.animation = "textGlitch .2s infinite";
+  }
+
+  if (chaosClicks === 3) {
+    document.body.style.animation = "websiteShake .3s infinite";
+  }
+
+  if (chaosClicks === 4) {
+    btn.textContent = "LAST WARNING ⚠️";
+  }
+
+  if (chaosClicks >= 5) {
+    activateChaos();
   }
 }
 
 updateClicks();
+
+function activateChaos() {
+  if (chaosStarted) return;
+  chaosStarted = true;
+
+  document.getElementById("funMessage").textContent =
+    "OH NO. CHAOS MODE ACTIVATED 💀";
+
+  document.body.classList.add("chaos-mode");
+
+  setTimeout(() => {
+    document.getElementById("crashOverlay").style.display = "flex";
+  }, 2800);
+}
+
+function restoreWebsite() {
+  document.getElementById("crashOverlay").style.display = "none";
+
+  document.body.classList.remove("chaos-mode");
+  document.body.style.animation = "";
+  document.body.style.filter = "";
+
+  const btn = document.getElementById("uselessButton");
+  btn.style.animation = "";
+  btn.textContent = "DON'T CLICK ME 💀";
+
+  document.getElementById("funMessage").textContent =
+    "WEBSITE RESTORED. BUT WE ARE WATCHING YOU. 👀";
+
+  chaosClicks = 0;
+  chaosStarted = false;
+}
 
 function startPrank(type) {
   const screen = document.getElementById("prankScreen");
@@ -435,6 +620,72 @@ function startPrank(type) {
       "THREAT DETECTED: TOO MUCH NONCHALANCE.<br><br>" +
       "Scanning class memories...<br>" +
       "Scanning unfinished assignments...<br>" +
+      "Scanning your last brain cell...<br><br>" +
+      "RESULT: 100% CHAOTIC STUDENT.";
+    fill.style.width = "100%";
+  }
+
+  if (type === "hack") {
+    title.textContent = "SYSTEM ACCESS GRANTED";
+    text.innerHTML =
+      "Connecting to 3DSH09 mainframe...<br>" +
+      "Accessing secret class files...<br>" +
+      "Searching for hidden intelligence...<br><br>" +
+      "RESULT: FILE NOT FOUND 💀";
+    fill.style.width = "100%";
+  }
+
+  if (type === "loading") {
+    title.textContent = "PLEASE WAIT...";
+    text.textContent = "Loading something very important...";
+    fill.style.width = "99%";
+
+    setTimeout(() => {
+      if (screen.style.display === "flex") {
+        text.innerHTML =
+          "99% COMPLETE...<br><br>" +
+          "Actually, we forgot what we were loading.";
+      }
+    }, 2500);
+  }
+
+  if (type === "error") {
+    title.textContent = "ERROR 404";
+    text.innerHTML =
+      "COMMON SENSE NOT FOUND.<br><br>" +
+      "Reason: Student clicked something they were told not to click.<br><br>" +
+      "Please restart your brain.";
+    fill.style.width = "100%";
+  }
+}
+
+function closePrank() {
+  document.getElementById("prankScreen").style.display = "none";
+}
+
+function moveButton() {
+  const btn = document.getElementById("runButton");
+  const area = btn.parentElement;
+
+  const maxX = Math.max(0, area.clientWidth - btn.offsetWidth);
+  const maxY = Math.max(0, area.clientHeight - btn.offsetHeight);
+
+  btn.style.left = Math.random() * maxX + "px";
+  btn.style.top = Math.random() * maxY + "px";
+
+  document.getElementById("runMessage").textContent =
+    "HAHA! TOO SLOW. 💀";
+}
+
+function caughtButton() {
+  document.getElementById("runMessage").textContent =
+    "IMPOSSIBLE. YOU ACTUALLY CAUGHT IT.";
+}
+</script>
+
+</body>
+</html>
+ished assignments...<br>" +
       "Scanning your last brain cell...<br><br>" +
       "RESULT: 100% CHAOTIC STUDENT.";
     fill.style.width = "100%";
