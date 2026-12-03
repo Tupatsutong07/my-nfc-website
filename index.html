@@ -75,7 +75,7 @@ nav a:hover {
   color: #d9bfa0;
 }
 
-/* HERO / 3DSH09 BOX */
+/* HERO */
 header {
   text-align: center;
   padding: 65px 18px;
@@ -194,6 +194,8 @@ iframe {
   font-size: 13px;
   font-weight: bold;
   margin-top: 10px;
+  border: none;
+  cursor: pointer;
 }
 
 .button:hover {
@@ -238,6 +240,46 @@ iframe {
   cursor: pointer;
 }
 
+/* PERSONALITY QUIZ */
+#quiz-progress {
+  color: #9c8065;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.quiz-option {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border: 1px solid #cbb79c;
+  border-radius: 13px;
+  background: #e8dccb;
+  color: #51475b;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.quiz-option:hover {
+  background: #d9c6ad;
+  transform: translateY(-2px);
+}
+
+#quiz-result {
+  text-align: center;
+}
+
+#result-description {
+  text-align: center;
+}
+
+#quiz-question {
+  line-height: 1.5;
+}
+
+/* FOOTER */
 footer {
   text-align: center;
   padding: 35px 10px;
@@ -263,11 +305,13 @@ footer {
 
 <div class="container">
 
+<!-- NAVIGATION -->
 <nav>
   <a href="#home">HOME</a>
   <a href="#music">MUSIC</a>
   <a href="#gallery">GALLERY</a>
   <a href="#memories">MEMORIES</a>
+  <a href="#quiz">QUIZ ✨</a>
 </nav>
 
 <!-- HOME -->
@@ -321,9 +365,7 @@ footer {
     loading="lazy">
   </iframe>
 
-  <p>
-    Want to listen on Spotify?
-  </p>
+  <p>Want to listen on Spotify?</p>
 
   <a class="button"
      href="https://open.spotify.com/playlist/0hd6dRKRfAvXyPWr748rSU"
@@ -399,7 +441,7 @@ footer {
       <img src="IMG_20261013_124904_925.jpg"
            alt="Class memory 6"
            onclick="showImage(this.src)">
-      <p>♡ Chaotic </p>
+      <p>♡ Chaotic</p>
     </div>
 
   </div>
@@ -425,6 +467,66 @@ footer {
   </p>
 </section>
 
+<!-- PERSONALITY QUIZ -->
+<section id="quiz">
+
+  <h3>🔮 Which 3DSH09 Character Are You?</h3>
+
+  <p>
+    Ever wondered what kind of character you are
+    in our little universe?
+
+    Answer these questions and discover your
+    3DSH09 personality!
+  </p>
+
+  <div id="quiz-start">
+
+    <div class="quote">
+      10 questions. One personality.
+      Let's find out who you really are. ♡
+    </div>
+
+    <button class="button" onclick="startQuiz()">
+      Start the Quiz ✨
+    </button>
+
+  </div>
+
+  <div id="quiz-game" style="display:none;">
+
+    <p id="quiz-progress">Question 1 / 10</p>
+
+    <h3 id="quiz-question"></h3>
+
+    <div id="quiz-options"></div>
+
+  </div>
+
+  <div id="quiz-result" style="display:none;">
+
+    <div class="quote">
+      YOUR 3DSH09 PERSONALITY IS...
+    </div>
+
+    <h2 id="result-emoji"
+        style="text-align:center;font-size:55px;">
+    </h2>
+
+    <h3 id="result-title"
+        style="text-align:center;">
+    </h3>
+
+    <p id="result-description"></p>
+
+    <button class="button" onclick="restartQuiz()">
+      Try Again ♡
+    </button>
+
+  </div>
+
+</section>
+
 <!-- FOOTER -->
 <footer>
   Made with ♡ by 3DSH09 nonchalant.
@@ -447,6 +549,8 @@ footer {
 </div>
 
 <script>
+
+/* IMAGE VIEWER */
 function showImage(src) {
   document.getElementById("bigImage").src = src;
   document.getElementById("viewer").style.display = "flex";
@@ -455,6 +559,277 @@ function showImage(src) {
 function closeImage() {
   document.getElementById("viewer").style.display = "none";
 }
+
+/* PERSONALITY QUIZ */
+
+const questions = [
+
+{
+  question: "1. It's Monday morning. What's your first move?",
+  options: [
+    ["📚 Already thinking about today's lessons.", 0],
+    ["😂 Looking for someone to talk to.", 1],
+    ["🌷 Quietly finding my own space.", 2],
+    ["⚡ Somehow already causing chaos.", 3],
+    ["💗 Checking if everyone is okay.", 4],
+    ["🌙 Just observing everything.", 5]
+  ]
+},
+
+{
+  question: "2. During a free period, you'll probably...",
+  options: [
+    ["Study or finish assignments.", 0],
+    ["Make everyone laugh.", 1],
+    ["Listen to music by myself.", 2],
+    ["Find something random to do.", 3],
+    ["Spend time with friends.", 4],
+    ["Enjoy the peaceful atmosphere.", 5]
+  ]
+},
+
+{
+  question: "3. Your friends describe you as...",
+  options: [
+    ["The responsible one.", 0],
+    ["The funny one.", 1],
+    ["The quiet one.", 2],
+    ["The unpredictable one.", 3],
+    ["The caring one.", 4],
+    ["The mysterious one.", 5]
+  ]
+},
+
+{
+  question: "4. There's a group assignment. You...",
+  options: [
+    ["Immediately organise everything.", 0],
+    ["Keep the mood entertaining.", 1],
+    ["Do my part quietly.", 2],
+    ["Bring unexpected ideas.", 3],
+    ["Make sure everyone participates.", 4],
+    ["Observe first, then contribute.", 5]
+  ]
+},
+
+{
+  question: "5. Your ideal weekend is...",
+  options: [
+    ["Catching up on studies.", 0],
+    ["Going out with friends.", 1],
+    ["Staying home peacefully.", 2],
+    ["Doing something spontaneous.", 3],
+    ["Spending time with loved ones.", 4],
+    ["Having time for myself.", 5]
+  ]
+},
+
+{
+  question: "6. When something funny happens in class...",
+  options: [
+    ["Try not to lose focus.", 0],
+    ["Laugh the loudest.", 1],
+    ["Smile quietly.", 2],
+    ["Make the situation even funnier.", 3],
+    ["Laugh along with everyone.", 4],
+    ["Give that silent look.", 5]
+  ]
+},
+
+{
+  question: "7. Your biggest strength is...",
+  options: [
+    ["Discipline and determination.", 0],
+    ["Making people happy.", 1],
+    ["Being thoughtful.", 2],
+    ["Creativity and spontaneity.", 3],
+    ["Kindness and understanding.", 4],
+    ["Being observant.", 5]
+  ]
+},
+
+{
+  question: "8. If your class goes on a trip...",
+  options: [
+    ["I'll plan what to bring.", 0],
+    ["I'll be the entertainment.", 1],
+    ["I'll enjoy the scenery.", 2],
+    ["I'll make random memories.", 3],
+    ["I'll make sure nobody gets left behind.", 4],
+    ["I'll quietly enjoy the journey.", 5]
+  ]
+},
+
+{
+  question: "9. What do you value most in friendship?",
+  options: [
+    ["Trust and loyalty.", 0],
+    ["Laughter and fun.", 1],
+    ["Understanding without words.", 2],
+    ["Being able to be silly together.", 3],
+    ["Care and support.", 4],
+    ["Respecting each other's space.", 5]
+  ]
+},
+
+{
+  question: "10. Choose a word that describes you.",
+  options: [
+    ["Ambitious.", 0],
+    ["Energetic.", 1],
+    ["Gentle.", 2],
+    ["Chaotic.", 3],
+    ["Warm-hearted.", 4],
+    ["Mysterious.", 5]
+  ]
+}
+
+];
+
+const personalities = [
+  {
+    emoji: "📚",
+    title: "The Academic Weapon",
+    description: "The class achiever! You're organised, determined and always thinking about the next goal. While everyone else is figuring things out, you've probably already planned your next three steps. Keep shining, genius! ♡"
+  },
+
+  {
+    emoji: "😂",
+    title: "The Class Comedian",
+    description: "The unofficial happiness department of 3DSH09! You bring laughter wherever you go. Even an ordinary day becomes memorable when you're around. Your jokes might be questionable, but your presence is priceless."
+  },
+
+  {
+    emoji: "🌷",
+    title: "The Quiet Observer",
+    description: "Soft-spoken but full of thoughts. You may not always be the loudest person in the room, but you notice the little things others miss. Your quiet presence makes this little universe more beautiful."
+  },
+
+  {
+    emoji: "⚡",
+    title: "The Walking Chaos",
+    description: "Nobody knows what you're going to do next, including yourself! You're spontaneous, unpredictable and always bringing unexpected energy. Life would definitely be less interesting without you."
+  },
+
+  {
+    emoji: "💗",
+    title: "The Mom Friend",
+    description: "The unofficial caretaker of the group. You notice when someone is quiet, remember the little details and always try to make everyone feel included. Your kindness means more than you realise."
+  },
+
+  {
+    emoji: "🌙",
+    title: "The Mysterious One",
+    description: "A little reserved, a little unpredictable and full of hidden stories. You enjoy your own space, but that doesn't mean you don't care. You have your own special way of making connections."
+  }
+];
+
+let currentQuestion = 0;
+let scores = [0, 0, 0, 0, 0, 0];
+
+/* START QUIZ */
+function startQuiz() {
+
+  currentQuestion = 0;
+  scores = [0, 0, 0, 0, 0, 0];
+
+  document.getElementById("quiz-start").style.display = "none";
+  document.getElementById("quiz-result").style.display = "none";
+  document.getElementById("quiz-game").style.display = "block";
+
+  showQuestion();
+}
+
+/* SHOW QUESTION */
+function showQuestion() {
+
+  const q = questions[currentQuestion];
+
+  document.getElementById("quiz-progress").textContent =
+    "Question " + (currentQuestion + 1) + " / 10";
+
+  document.getElementById("quiz-question").textContent =
+    q.question;
+
+  const optionsContainer =
+    document.getElementById("quiz-options");
+
+  optionsContainer.innerHTML = "";
+
+  q.options.forEach(function(option) {
+
+    const button = document.createElement("button");
+
+    button.className = "quiz-option";
+    button.textContent = option[0];
+
+    button.onclick = function() {
+      chooseAnswer(option[1]);
+    };
+
+    optionsContainer.appendChild(button);
+
+  });
+}
+
+/* CHOOSE ANSWER */
+function chooseAnswer(personalityIndex) {
+
+  scores[personalityIndex]++;
+
+  currentQuestion++;
+
+  if (currentQuestion < questions.length) {
+    showQuestion();
+  } else {
+    showResult();
+  }
+
+}
+
+/* SHOW RESULT */
+function showResult() {
+
+  document.getElementById("quiz-game").style.display = "none";
+  document.getElementById("quiz-result").style.display = "block";
+
+  let highestScore = Math.max(...scores);
+
+  let winners = [];
+
+  scores.forEach(function(score, index) {
+    if (score === highestScore) {
+      winners.push(index);
+    }
+  });
+
+  const resultIndex =
+    winners[Math.floor(Math.random() * winners.length)];
+
+  const result = personalities[resultIndex];
+
+  document.getElementById("result-emoji").textContent =
+    result.emoji;
+
+  document.getElementById("result-title").textContent =
+    result.title;
+
+  document.getElementById("result-description").textContent =
+    result.description;
+
+}
+
+/* RESTART QUIZ */
+function restartQuiz() {
+
+  document.getElementById("quiz-result").style.display = "none";
+  document.getElementById("quiz-start").style.display = "block";
+
+  currentQuestion = 0;
+  scores = [0, 0, 0, 0, 0, 0];
+
+}
+
 </script>
 
 </body>
