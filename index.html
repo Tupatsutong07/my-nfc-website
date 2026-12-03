@@ -609,6 +609,83 @@ footer {
          onclick="openPhoto(this)">
   </div>
 </section>
+  
+<!-- WHO ARE YOU SECTION -->
+<section id="friends" class="soft-section">
+
+  <div class="container center">
+
+    <div class="small-heading">
+      A LITTLE SOMETHING FOR YOU ♡
+    </div>
+
+    <h2>💌 Who Are You?</h2>
+
+    <p class="friends-intro">
+      20 names, 20 little letters.
+      Find your name and discover something waiting for you.
+    </p>
+
+    <!-- SEARCH BAR -->
+    <input
+      type="text"
+      id="friendSearch"
+      placeholder="Search your name..."
+      oninput="searchFriends()"
+    >
+
+    <!-- FRIENDS LIST -->
+    <div id="friendList" class="friend-grid">
+
+      <button class="friend-card" onclick="openLetter(0)">Zakwan <span>A letter awaits ♡</span></button>
+      <button class="friend-card" onclick="openLetter(1)">Lutfil <span>A letter awaits ♡</span></button>
+      <button class="friend-card" onclick="openLetter(2)">Fahim <span>A letter awaits ♡</span></button>
+      <button class="friend-card" onclick="openLetter(3)">Aida <span>A letter awaits ♡</span></button>
+      <button class="friend-card" onclick="openLetter(4)">Zahirah <span>A letter awaits ♡</span></button>
+      <button class="friend-card" onclick="openLetter(5)">Athirah <span>A letter awaits ♡</span></button>
+      <button class="friend-card" onclick="openLetter(6)">Ecah <span>A letter awaits ♡</span></button>
+      <button class="friend-card" onclick="openLetter(7)">Rabiatul <span>A letter awaits ♡</span></button>
+      <button class="friend-card" onclick="openLetter(8)">Trisha <span>A letter awaits ♡</span></button>
+      <button class="friend-card" onclick="openLetter(9)">Ali <span>A letter awaits ♡</span></button>
+      <button class="friend-card" onclick="openLetter(10)">Amiera <span>A letter awaits ♡</span></button>
+      <button class="friend-card" onclick="openLetter(11)">Atiqah <span>A letter awaits ♡</span></button>
+      <button class="friend-card" onclick="openLetter(12)">Intan <span>A letter awaits ♡</span></button>
+      <button class="friend-card" onclick="openLetter(13)">Marha <span>A letter awaits ♡</span></button>
+      <button class="friend-card" onclick="openLetter(14)">Husna <span>A letter awaits ♡</span></button>
+      <button class="friend-card" onclick="openLetter(15)">Fina <span>A letter awaits ♡</span></button>
+      <button class="friend-card" onclick="openLetter(16)">Madihah <span>A letter awaits ♡</span></button>
+      <button class="friend-card" onclick="openLetter(17)">Fatin <span>A letter awaits ♡</span></button>
+      <button class="friend-card" onclick="openLetter(18)">Najwa <span>A letter awaits ♡</span></button>
+      <button class="friend-card" onclick="openLetter(19)">Sara <span>A letter awaits ♡</span></button>
+
+    </div>
+
+    <!-- LETTER DISPLAY -->
+    <div id="letterBox" class="letter-box">
+
+      <button class="close-letter" onclick="closeLetter()">✕</button>
+
+      <div class="envelope">💌</div>
+
+      <div class="small-heading">
+        A LETTER JUST FOR YOU
+      </div>
+
+      <h2 id="letterName">Dear Friend,</h2>
+
+      <div id="letterMessage" class="letter-message"></div>
+
+      <p class="letter-sign">
+        With love, 3DSH09 ♡
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+<!-- END WHO ARE YOU SECTION -->
+  
 
 <!-- MADI'S CORNER -->
 <section id="madi">
