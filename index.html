@@ -388,6 +388,217 @@ footer {
   line-height: 2;
 }
 
+/* FRIENDS LETTER SECTION */
+
+.friends-section {
+  background:
+    radial-gradient(circle at top right, rgba(200,168,233,.12), transparent 40%),
+    var(--bg);
+}
+
+.friends-section .container {
+  max-width: 850px;
+}
+
+.friends-title {
+  color: var(--pink);
+  text-align: center;
+  font-size: clamp(32px, 6vw, 46px);
+  margin-bottom: 35px;
+}
+
+.friend-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 13px;
+}
+
+.friend-card {
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(200,168,233,.3);
+  color: var(--cream);
+  padding: 19px 10px;
+  border-radius: 15px;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.friend-card:hover {
+  background: #51435f;
+  border-color: var(--pink);
+  transform: translateY(-3px);
+}
+
+.friend-card:active {
+  transform: scale(.97);
+}
+
+/* ENVELOPE POPUP */
+
+#letterScene {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(13,16,27,.97);
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  overflow-y: auto;
+}
+
+.scene-content {
+  width: 100%;
+  max-width: 430px;
+  text-align: center;
+  margin: auto;
+}
+
+.to-name {
+  color: var(--pink);
+  margin-bottom: 20px;
+  font-size: 20px;
+}
+
+.envelope-area {
+  position: relative;
+  width: min(280px, 85vw);
+  height: 190px;
+  margin: 30px auto;
+  perspective: 800px;
+}
+
+.friends-envelope {
+  position: absolute;
+  inset: 0;
+  background: #d9b9a5;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px #0006;
+}
+
+.friends-envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #c99d9d;
+  clip-path: polygon(0 0, 50% 58%, 100% 0);
+  z-index: 3;
+  transform-origin: top;
+  transition: transform .5s;
+  pointer-events: none;
+}
+
+.friends-envelope.open::before {
+  transform: rotateX(180deg);
+}
+
+.friends-envelope::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #edcdb8;
+  clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.pull-letter {
+  position: absolute;
+  z-index: 4;
+  left: 15px;
+  right: 15px;
+  bottom: 8px;
+  height: 155px;
+  padding: 15px;
+  background: #fff8eb;
+  color: #51435f;
+  border-radius: 4px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: transform .45s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-style: italic;
+}
+
+.pull-letter.dragging {
+  transition: none;
+  cursor: grabbing;
+}
+
+.pull-letter.hint {
+  animation: letterHint 1.5s infinite;
+}
+
+@keyframes letterHint {
+  50% { transform: translateY(-12px); }
+}
+
+.letter-paper {
+  display: none;
+  background: #fff8eb;
+  color: #51435f;
+  padding: 28px 23px;
+  border-radius: 8px;
+  text-align: left;
+  line-height: 1.8;
+  max-height: 60vh;
+  overflow-y: auto;
+  box-shadow: 0 12px 35px #0005;
+  animation: unfold .6s ease;
+}
+
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: scaleY(.1);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+.letter-paper h2 {
+  color: #9b6686;
+  text-align: center;
+  font-size: 23px;
+}
+
+.letter-paper p {
+  white-space: pre-wrap;
+  font-size: 14px;
+}
+
+.letter-instruction {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+.close-btn {
+  margin-top: 22px;
+  border: 1px solid var(--pink);
+  background: transparent;
+  color: var(--cream);
+  border-radius: 20px;
+  padding: 10px 24px;
+  cursor: pointer;
+  font-family: Georgia, serif;
+}
+
+.close-btn:hover {
+  background: #51435f;
+}
+
+/* PHOTO VIEWER */
+
 #lightbox {
   display: none;
   position: fixed;
@@ -444,6 +655,12 @@ footer {
     padding: 23px;
   }
 }
+
+@media(min-width:600px) {
+  .friend-grid {
+    grid-template-columns: repeat(3, minmax(0,1fr));
+  }
+}
 </style>
 </head>
 
@@ -455,6 +672,7 @@ footer {
   <a href="#about">ABOUT</a>
   <a href="#music">MUSIC</a>
   <a href="#gallery">GALLERY</a>
+  <a href="#friends">WHO ARE YOU</a>
   <a href="#madi">MADI'S CORNER</a>
   <a href="#memories">MEMORIES</a>
   <a href="#fun">FUN ZONE</a>
@@ -609,239 +827,32 @@ footer {
          onclick="openPhoto(this)">
   </div>
 </section>
-  
-<title>Who Are You? ♡</title>
 
-<style>
-* {
-  box-sizing: border-box;
-}
+<!-- WHO ARE YOU: FRIENDS LETTER -->
+<section id="friends" class="friends-section">
+  <div class="container">
+    <div class="small-heading center">A LITTLE SOMETHING</div>
+    <h2 class="friends-title">Who Are You? ♡</h2>
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: #171b2a;
-  color: #f5eddf;
-  font-family: Georgia, serif;
-  padding: 35px 16px;
-}
+    <div class="friend-grid" id="friendGrid"></div>
+  </div>
+</section>
 
-h1 {
-  text-align: center;
-  color: #e9b9d0;
-  font-size: 34px;
-  margin-bottom: 12px;
-}
-
-.intro {
-  text-align: center;
-  color: #c9bba8;
-  margin-bottom: 30px;
-  font-style: italic;
-}
-
-.friend-grid {
-  max-width: 750px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-
-.friend-card {
-  border: 1px solid #625873;
-  background: #222b40;
-  color: #f5eddf;
-  padding: 18px 10px;
-  border-radius: 14px;
-  font-family: Georgia, serif;
-  font-size: 16px;
-  cursor: pointer;
-  transition: .25s;
-}
-
-.friend-card:hover {
-  background: #51435f;
-  transform: translateY(-3px);
-  border-color: #e9b9d0;
-}
-
-#letterScene {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  background: rgba(13, 16, 27, .96);
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-.scene-content {
-  width: 100%;
-  max-width: 420px;
-  text-align: center;
-}
-
-.to-name {
-  color: #e9b9d0;
-  margin-bottom: 28px;
-  font-size: 20px;
-}
-
-.envelope-area {
-  position: relative;
-  width: 280px;
-  height: 190px;
-  margin: 35px auto;
-  perspective: 800px;
-}
-
-.envelope {
-  position: absolute;
-  inset: 0;
-  background: #d9b9a5;
-  border-radius: 5px;
-  overflow: hidden;
-  box-shadow: 0 12px 30px #0006;
-}
-
-.envelope::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: #c99d9d;
-  clip-path: polygon(0 0, 50% 58%, 100% 0);
-  z-index: 3;
-  transform-origin: top;
-  transition: transform .5s;
-}
-
-.envelope.open::before {
-  transform: rotateX(180deg);
-}
-
-.envelope::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: #edcdb8;
-  clip-path: polygon(0 100%, 50% 45%, 100% 100%);
-  z-index: 2;
-}
-
-.letter {
-  position: absolute;
-  z-index: 1;
-  left: 15px;
-  right: 15px;
-  bottom: 8px;
-  height: 155px;
-  padding: 15px;
-  background: #fff8eb;
-  color: #51435f;
-  border-radius: 4px;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  transition: transform .45s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  font-style: italic;
-}
-
-.letter.dragging {
-  transition: none;
-}
-
-.letter.hint {
-  animation: hint 1.5s infinite;
-}
-
-@keyframes hint {
-  50% { transform: translateY(-12px); }
-}
-
-.letter-paper {
-  display: none;
-  background: #fff8eb;
-  color: #51435f;
-  padding: 28px 23px;
-  border-radius: 8px;
-  text-align: left;
-  line-height: 1.8;
-  max-height: 65vh;
-  overflow-y: auto;
-  box-shadow: 0 12px 35px #0005;
-  animation: unfold .6s ease;
-}
-
-@keyframes unfold {
-  from { opacity: 0; transform: scaleY(.1); }
-  to { opacity: 1; transform: scaleY(1); }
-}
-
-.letter-paper h2 {
-  color: #9b6686;
-  text-align: center;
-  font-size: 23px;
-}
-
-.letter-paper p {
-  white-space: pre-wrap;
-}
-
-.small-note {
-  color: #c9bba8;
-  font-size: 13px;
-  margin-top: 20px;
-}
-
-.close-btn {
-  margin-top: 22px;
-  border: 1px solid #e9b9d0;
-  background: transparent;
-  color: #f5eddf;
-  border-radius: 20px;
-  padding: 10px 24px;
-  cursor: pointer;
-  font-family: Georgia, serif;
-}
-
-.close-btn:hover {
-  background: #51435f;
-}
-
-@media (min-width: 600px) {
-  .friend-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-</style>
-</head>
-
-<body>
-
-<h1>Who Are You? ♡</h1>
-<p class="intro">Somewhere in here, there's something for you.</p>
-
-<div class="friend-grid" id="friendGrid"></div>
-
+<!-- FRIENDS LETTER POPUP -->
 <div id="letterScene">
   <div class="scene-content">
+
     <div class="to-name" id="recipientName"></div>
 
-    <div class="envelope-area" id="envelopeArea">
-      <div class="envelope" id="envelope">
-        <div class="letter hint" id="letter">
+    <div class="envelope-area">
+      <div class="friends-envelope" id="envelope">
+        <div class="pull-letter hint" id="pullLetter">
           Pull me out ♡
         </div>
       </div>
     </div>
 
-    <p class="small-note" id="instruction">
+    <p class="letter-instruction" id="letterInstruction">
       A little something, sealed just for you.
     </p>
 
@@ -850,133 +861,12 @@ h1 {
       <p id="paperMessage"></p>
     </div>
 
-    <button class="close-btn" onclick="closeLetter()">← Back</button>
+    <button class="close-btn" onclick="closeLetter()">
+      ← Back
+    </button>
+
   </div>
 </div>
-
-<script>
-const friends = [
-  { name: "Zakwan", message: "Dear Zakwan,\n\nWrite your personal message here.\n\nFrom, your friend ♡" },
-  { name: "Lutfil", message: "Dear Lutfil,\n\nWrite your personal message here.\n\nFrom, your friend ♡" },
-  { name: "Fahim", message: "Dear Fahim,\n\nWrite your personal message here.\n\nFrom, your friend ♡" },
-  { name: "Aida", message: "Dear Aida,\n\nWrite your personal message here.\n\nFrom, your friend ♡" },
-  { name: "Zahirah", message: "Dear Zahirah,\n\nWrite your personal message here.\n\nFrom, your friend ♡" },
-  { name: "Athirah", message: "Dear Athirah,\n\nWrite your personal message here.\n\nFrom, your friend ♡" },
-  { name: "Ecah", message: "Dear Ecah,\n\nWrite your personal message here.\n\nFrom, your friend ♡" },
-  { name: "Rabiatul", message: "Dear Rabiatul,\n\nWrite your personal message here.\n\nFrom, your friend ♡" },
-  { name: "Trisha", message: "Dear Trisha,\n\nWrite your personal message here.\n\nFrom, your friend ♡" },
-  { name: "Ali", message: "Dear Ali,\n\nWrite your personal message here.\n\nFrom, your friend ♡" },
-  { name: "Amiera", message: "Dear Amiera,\n\nWrite your personal message here.\n\nFrom, your friend ♡" },
-  { name: "Atiqah", message: "Dear Atiqah,\n\nWrite your personal message here.\n\nFrom, your friend ♡" },
-  { name: "Intan", message: "Dear Intan,\n\nWrite your personal message here.\n\nFrom, your friend ♡" },
-  { name: "Marha", message: "Dear Marha,\n\nWrite your personal message here.\n\nFrom, your friend ♡" },
-  { name: "Husna", message: "Dear Husna,\n\nWrite your personal message here.\n\nFrom, your friend ♡" },
-  { name: "Fina", message: "Dear Fina,\n\nWrite your personal message here.\n\nFrom, your friend ♡" },
-  { name: "Madihah", message: "Dear Madihah,\n\nWrite your personal message here.\n\nFrom, your friend ♡" },
-  { name: "Fatin", message: "Dear Fatin,\n\nWrite your personal message here.\n\nFrom, your friend ♡" },
-  { name: "Najwa", message: "Dear Najwa,\n\nWrite your personal message here.\n\nFrom, your friend ♡" },
-  { name: "Sara", message: "Dear Sara,\n\nWrite your personal message here.\n\nFrom, your friend ♡" }
-];
-
-const grid = document.getElementById("friendGrid");
-
-friends.forEach((friend, index) => {
-  const button = document.createElement("button");
-  button.className = "friend-card";
-  button.textContent = friend.name;
-  button.onclick = () => openLetter(index);
-  grid.appendChild(button);
-});
-
-const scene = document.getElementById("letterScene");
-const envelope = document.getElementById("envelope");
-const letter = document.getElementById("letter");
-const paper = document.getElementById("letterPaper");
-const instruction = document.getElementById("instruction");
-
-let selectedFriend = null;
-let startY = 0;
-let currentY = 0;
-let dragging = false;
-let opened = false;
-
-function openLetter(index) {
-  selectedFriend = friends[index];
-  opened = false;
-  currentY = 0;
-
-  document.getElementById("recipientName").textContent =
-    "To: " + selectedFriend.name + " ♡";
-
-  document.getElementById("paperTitle").textContent =
-    "Dear " + selectedFriend.name + ",";
-
-  document.getElementById("paperMessage").textContent =
-    selectedFriend.message;
-
-  scene.style.display = "flex";
-  envelope.classList.remove("open");
-  letter.style.display = "flex";
-  letter.style.transform = "translateY(0)";
-  letter.classList.add("hint");
-  paper.style.display = "none";
-  instruction.style.display = "block";
-  instruction.textContent = "A little something, sealed just for you.";
-}
-
-function closeLetter() {
-  scene.style.display = "none";
-  selectedFriend = null;
-  dragging = false;
-  opened = false;
-}
-
-letter.addEventListener("pointerdown", (event) => {
-  if (opened) return;
-  dragging = true;
-  startY = event.clientY - currentY;
-  letter.classList.remove("hint");
-  letter.classList.add("dragging");
-  letter.setPointerCapture(event.pointerId);
-});
-
-letter.addEventListener("pointermove", (event) => {
-  if (!dragging || opened) return;
-
-  currentY = Math.min(0, Math.max(-210, event.clientY - startY));
-  letter.style.transform = `translateY(${currentY}px)`;
-});
-
-function finishDrag() {
-  if (!dragging || opened) return;
-  dragging = false;
-  letter.classList.remove("dragging");
-
-  if (currentY < -65) {
-    revealLetter();
-  } else {
-    currentY = 0;
-    letter.style.transform = "translateY(0)";
-    letter.classList.add("hint");
-  }
-}
-
-letter.addEventListener("pointerup", finishDrag);
-letter.addEventListener("pointercancel", finishDrag);
-
-function revealLetter() {
-  opened = true;
-  envelope.classList.add("open");
-  letter.style.display = "none";
-  paper.style.display = "block";
-  instruction.style.display = "none";
-}
-</script>
-
-</body>
-  </html>
-  
-  
 
 <!-- MADI'S CORNER -->
 <section id="madi">
@@ -1030,7 +920,7 @@ function revealLetter() {
       LITTLE VIDEOS, BIG MEMORIES
     </div>
 
-    <h2>🎬 Madi's Video Collection</h2>
+    <h2>🎬 Madi and Friends's Video Collection</h2>
 
     <p class="subtitle">
       All our little memories, collected in one place.
@@ -1194,6 +1084,8 @@ function revealLetter() {
 <!-- JAVASCRIPT -->
 <script>
 
+/* PHOTO VIEWER */
+
 function openPhoto(image) {
   const lightbox = document.getElementById("lightbox");
   const fullImage = document.getElementById("lightboxImage");
@@ -1205,6 +1097,8 @@ function openPhoto(image) {
 function closePhoto() {
   document.getElementById("lightbox").style.display = "none";
 }
+
+/* FUN ZONE */
 
 function moveButton() {
   const btn = document.getElementById("runButton");
@@ -1249,14 +1143,167 @@ function pressUseless() {
     messages[(clickCount - 1) % messages.length];
 }
 
+/* FRIENDS LETTER DATA */
+/* Edit each message inside this list. */
+
+const friends = [
+  { name: "Zakwan", message: "Dear Zakwan,\n\nWrite your personal message here.\n\nFrom, Mila ♡" },
+  { name: "Lutfil", message: "Dear Lutfil,\n\nWrite your personal message here.\n\nFrom, Mila ♡" },
+  { name: "Fahim", message: "Dear Fahim,\n\nWrite your personal message here.\n\nFrom, Mila ♡" },
+  { name: "Aida", message: "Dear Aida,\n\nWrite your personal message here.\n\nFrom, Mila ♡" },
+  { name: "Zahirah", message: "Dear Zahirah,\n\nWrite your personal message here.\n\nFrom, Mila ♡" },
+  { name: "Athirah", message: "Dear Athirah,\n\nWrite your personal message here.\n\nFrom, Mila ♡" },
+  { name: "Ecah", message: "Dear Ecah,\n\nWrite your personal message here.\n\nFrom, Mila ♡" },
+  { name: "Rabiatul", message: "Dear Rabiatul,\n\nWrite your personal message here.\n\nFrom, Mila ♡" },
+  { name: "Trisha", message: "Dear Trisha,\n\nWrite your personal message here.\n\nFrom, Mila ♡" },
+  { name: "Ali", message: "Dear Ali,\n\nWrite your personal message here.\n\nFrom, Mila ♡" },
+  { name: "Amiera", message: "Dear Amiera,\n\nWrite your personal message here.\n\nFrom, Mila ♡" },
+  { name: "Atiqah", message: "Dear Atiqah,\n\nWrite your personal message here.\n\nFrom, Mila ♡" },
+  { name: "Intan", message: "Dear Intan,\n\nWrite your personal message here.\n\nFrom, Mila ♡" },
+  { name: "Marha", message: "Dear Marha,\n\nWrite your personal message here.\n\nFrom, Mila ♡" },
+  { name: "Husna", message: "Dear Husna,\n\nWrite your personal message here.\n\nFrom, Mila ♡" },
+  { name: "Fina", message: "Dear Fina,\n\nWrite your personal message here.\n\nFrom, Mila ♡" },
+  { name: "Madihah", message: "Dear Madihah,\n\nWrite your personal message here.\n\nFrom, Mila ♡" },
+  { name: "Fatin", message: "Dear Fatin,\n\nWrite your personal message here.\n\nFrom, Mila ♡" },
+  { name: "Najwa", message: "Dear Najwa,\n\nWrite your personal message here.\n\nFrom, Mila ♡" },
+  { name: "Sara", message: "Dear Sara,\n\nWrite your personal message here.\n\nFrom, Mila ♡" }
+];
+
+/* CREATE FRIEND BUTTONS */
+
+const friendGrid = document.getElementById("friendGrid");
+
+friends.forEach((friend, index) => {
+  const button = document.createElement("button");
+
+  button.className = "friend-card";
+  button.textContent = friend.name;
+  button.type = "button";
+  button.onclick = () => openLetter(index);
+
+  friendGrid.appendChild(button);
+});
+
+/* ENVELOPE INTERACTION */
+
+const letterScene = document.getElementById("letterScene");
+const envelope = document.getElementById("envelope");
+const pullLetter = document.getElementById("pullLetter");
+const letterPaper = document.getElementById("letterPaper");
+const letterInstruction = document.getElementById("letterInstruction");
+
+let selectedFriend = null;
+let startY = 0;
+let currentY = 0;
+let dragging = false;
+let opened = false;
+
+function openLetter(index) {
+  selectedFriend = friends[index];
+
+  opened = false;
+  dragging = false;
+  currentY = 0;
+
+  document.getElementById("recipientName").textContent =
+    "To: " + selectedFriend.name + " ♡";
+
+  document.getElementById("paperTitle").textContent =
+    "Dear " + selectedFriend.name + ",";
+
+  document.getElementById("paperMessage").textContent =
+    selectedFriend.message;
+
+  letterScene.style.display = "flex";
+
+  envelope.classList.remove("open");
+
+  pullLetter.style.display = "flex";
+  pullLetter.style.transform = "translateY(0)";
+  pullLetter.classList.add("hint");
+  pullLetter.classList.remove("dragging");
+
+  letterPaper.style.display = "none";
+
+  letterInstruction.style.display = "block";
+  letterInstruction.textContent =
+    "A little something, sealed just for you.";
+}
+
+function closeLetter() {
+  letterScene.style.display = "none";
+
+  selectedFriend = null;
+  dragging = false;
+  opened = false;
+  currentY = 0;
+}
+
+pullLetter.addEventListener("pointerdown", function(event) {
+  if (opened) return;
+
+  dragging = true;
+  startY = event.clientY - currentY;
+
+  pullLetter.classList.remove("hint");
+  pullLetter.classList.add("dragging");
+
+  pullLetter.setPointerCapture(event.pointerId);
+});
+
+pullLetter.addEventListener("pointermove", function(event) {
+  if (!dragging || opened) return;
+
+  currentY = Math.min(
+    0,
+    Math.max(-210, event.clientY - startY)
+  );
+
+  pullLetter.style.transform =
+    "translateY(" + currentY + "px)";
+});
+
+function finishDrag() {
+  if (!dragging || opened) return;
+
+  dragging = false;
+  pullLetter.classList.remove("dragging");
+
+  if (currentY < -65) {
+    revealLetter();
+  } else {
+    currentY = 0;
+    pullLetter.style.transform = "translateY(0)";
+    pullLetter.classList.add("hint");
+  }
+}
+
+pullLetter.addEventListener("pointerup", finishDrag);
+pullLetter.addEventListener("pointercancel", finishDrag);
+
+function revealLetter() {
+  opened = true;
+
+  envelope.classList.add("open");
+
+  pullLetter.style.display = "none";
+  letterPaper.style.display = "block";
+  letterInstruction.style.display = "none";
+}
+
+/* KEYBOARD ESCAPE */
+
 document.addEventListener("keydown", function(event) {
   if (event.key === "Escape") {
     closePhoto();
+
+    if (letterScene.style.display === "flex") {
+      closeLetter();
+    }
   }
 });
 
 </script>
 
 </body>
-        </html>
-  
+</html>
